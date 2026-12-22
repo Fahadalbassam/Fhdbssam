@@ -59,7 +59,7 @@ void main() {
       float fade = mix(smoothstep(.2, .4, day) * (1. - smoothstep(.45, 1., day)), uOwn * (1. - smoothstep(.6, 1., length(c))), uPaper);
       value = mix(pool * .3 + crest * .62 * fade, s.b, s.a);
     }
-    light[k] = clamp(value, 0., 1.); top = max(top, light[k]); body += s.a / 6.; red += s.g * s.a * light[k]; weight += light[k];
+    light[k] = clamp(value, 0., 1.); top = max(top, light[k]); body += s.a * smoothstep(.02, .1, s.b) / 6.; red += s.g * s.a * light[k]; weight += light[k];
   }
   // a character stays until another fits clearly better, so slow movement does not make the picture flicker
   int best = 0, past = int(texelFetch(uPast, ivec2(cell), 0).r * 255. + .5); float close = 1e9, kept = 1e9;
@@ -70,7 +70,7 @@ void main() {
     if (i == past && i > 0) kept = off;
   }
   if (kept < close * 1.3 + .035) best = past;
-  if (day > .82) day = body > .5 ? .9 : 1.; // on the page a fish is solid: nothing shows through it
+  if (day > .82) day = body > .5 ? .9 : 1.; // on the page a fish is solid: nothing shows through it. Leaves, lotus and lettering have no colour for paper, so they dissolve with the night
   outCell = vec4(float(best) / 255., top, red / max(weight, .001), day);
 }`
 const DRAW = `${COMMON}
