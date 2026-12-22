@@ -5,6 +5,7 @@
 #opening button:hover { color: #fff } #opening button:focus-visible { outline-color: #cfdcdf }
 #opening .skip { top: 16px; inset-inline-end: 34px } #opening .tongue { top: 16px; inset-inline-start: 34px }
 #opening .enter { bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; white-space: nowrap }
+#opening.rising button { opacity: 0; pointer-events: none }
 #opening.falling { cursor: auto } #opening.falling button { opacity: 0; pointer-events: none }
 #pool { position: fixed; z-index: 1; transition: opacity .28s }
 #pool.under { visibility: hidden }

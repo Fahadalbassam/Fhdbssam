@@ -11,7 +11,7 @@ export default ({ mode }) => {
     transformIndexHtml: page => page.replaceAll('%VITE_SITE%', VITE_SITE),
     closeBundle() {
       renameSync(`${OUT}/portfolio.html`, `${OUT}/index.html`)
-      cpSync('site', OUT, { recursive: true }); cpSync('public/_headers', `${OUT}/_headers`); cpSync('public/logos', `${OUT}/logos`, { recursive: true })
+      cpSync('site', OUT, { recursive: true }); cpSync('public/_headers', `${OUT}/_headers`); for (const all of ['logos', 'pictures']) cpSync(`public/${all}`, `${OUT}/${all}`, { recursive: true })
       const pictures = new Set(); mkdirSync(`${OUT}/art/files`, { recursive: true })
       const source = readFileSync('content.js', 'utf8')
       for (const [, name] of source.matchAll(/\bimg: '([\w-]+)'/g)) pictures.add(`art/files/${name}.jpg`)

@@ -3,7 +3,9 @@
 * { box-sizing: border-box; margin: 0 }
 html, body { height: 100% }
 html { overflow: hidden } /* so that body does its own clipping: items parked off screen must not widen the page on phones */
-body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; min-height: 300px; overflow: clip; background: #fff; color: var(--ink); font: 400 16px/1.55 'Readex Pro Variable', system-ui, sans-serif }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; min-height: 300px; overflow: clip; background: #fff; position: relative; isolation: isolate; transition: background-color .5s; color: var(--ink); font: 400 16px/1.55 'Readex Pro Variable', system-ui, sans-serif }
+body::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #fff } /* the page itself stays white while the area around it, seen behind a phone's bars, follows the opening */
+html { background: #fff; transition: background-color .5s } html.night, html.night body { background: #030609 }
 html[lang=ar] body { line-height: 1.75 }
 a { color: inherit }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
@@ -47,7 +49,7 @@ ul, ol { list-style: none; padding: 0 }
 #space .folder.on .front { transform: rotateX(-30deg) } #space .folder.on .peek { opacity: 0 }
 
 .item { z-index: 3; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1px #11131812, 0 2px 4px #11131810, 0 22px 44px -18px #1113184d }
-.item.open { z-index: 4 }
+.item.open { z-index: 4 } .cv { transition-property: transform, opacity, height; transition-duration: .85s, .28s, .85s; transition-timing-function: var(--spring), ease, var(--spring) }
 .item .body { height: 100%; border-radius: inherit; overflow: hidden }
 .item.open.page .body { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #c4c8d0 transparent }
 .hit { position: absolute; inset: 0; border-radius: inherit } .hit[hidden] { display: none } .hit:focus-visible { outline-width: calc(2px / var(--k, 1)); outline-offset: calc(3px / var(--k, 1)) } .item { --k: 1 }
@@ -55,7 +57,7 @@ ul, ol { list-style: none; padding: 0 }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover } .pic.logo { background: #f7efe2 } .pic.logo img { object-fit: contain; padding: 15% }
 .cap { z-index: 3; font-size: 13px; line-height: 1.35; color: var(--soft); cursor: pointer }
 .cap :is(b, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .cap b { color: var(--ink); font-size: 14.5px; font-weight: 500 }
-html[lang=ar] .cap { line-height: 1.5 }
+html[lang=ar] .cap { line-height: 1.5 } html[lang=ar] .cap :is(b, span) { padding-bottom: .3em; margin-bottom: -.3em } /* room for the tails of letters like ي */
 
 /* words, on a page or beside a picture */
 .page .body { padding: 44px 46px }

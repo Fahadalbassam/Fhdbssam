@@ -5,7 +5,7 @@ import { t, rtl, onLanguage, fileCount } from './i18n.js'
 import { html, render } from './html.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-const picture = f => f.img ? html`<img src="/art/files/${f.img}.jpg" alt="">` : f.logo ? html`<img class="logo" src="${f.logo}" alt="">` : f.mark
+const picture = f => f.img ? html`<img src="/art/files/${f.img}.jpg" alt="">` : f.pic ? html`<img src="${f.pic}" alt="">` : f.logo ? html`<img class="logo" src="${f.logo}" alt="">` : f.mark
 export function mountFolders(root, onChange = () => {}) {
   root.classList.add('desk')
   const sheet = document.createElement('article'); sheet.className = 'sheet'; sheet.hidden = true

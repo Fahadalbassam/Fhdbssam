@@ -9,7 +9,7 @@ import { html, render } from './html.js'
 
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const [hackathons, projects, ...others] = FOLDERS
-const DATA = [hackathons, projects, TOOLKIT, ...others].map(([name, , files]) => ({ name, id: slug(name), files: files.map(f => ({ ...f, id: slug(f.title), src: f.img ? `/art/files/${f.img}.jpg` : f.logo })) }))
+const DATA = [hackathons, projects, TOOLKIT, ...others].map(([name, , files]) => ({ name, id: slug(name), files: files.map(f => ({ ...f, id: slug(f.title), src: f.img ? `/art/files/${f.img}.jpg` : f.pic ?? f.logo })) }))
 const FOLDER = { w: 200, h: 160 } // drawn at this size, then scaled into place
 
 const outside = (label, href) => html`<a class="out" href="${href}" target="_blank" rel="noopener noreferrer">${t(label)}</a>`
@@ -151,12 +151,14 @@ export function mountSpace(root, crumbs) {
 
     // the CV: a sheet of paper at rest, the same sheet at reading size when open
     // the koi pond shares its column: under it on a computer, beside the headline on a phone. pond.js draws it at this place.
-    const room = H - edge - fh, pw = wide ? Math.min(W * 0.22, room * 0.62, 380) : row ? Math.min(W * 0.22, top * 1.1, 200) : Math.min(W * 0.36, 180), ph = pw * 0.78, axis = wide ? W * 0.775 : W - edge - pw / 2
+    const room = H - edge - fh, pw = wide ? Math.min(W * 0.22, room * 0.62, 380) : row ? Math.min(W * 0.22, top * 1.1, 200) : Math.min(W * 0.34, 180), ph = pw * 0.78, axis = wide ? W * 0.775 : W - edge - pw / 2
     root.pondLayout = { axis, width: pw, waterline: wide ? room - ph / 2 - 6 : row ? top / 2 : intro.offsetTop + intro.offsetHeight - ph * 0.38 }
     root.dispatchEvent(new Event('pondlayout'))
     const cs = wide ? Math.min(W * 0.31 / sheet.w, (room - ph - 40) / sheet.h) : fw / sheet.w, spot = cell(count)
     put(cv, { w: sheet.w, ...now.cv ? { x: (W - sheet.w * sheet.scale) / 2, y: wide ? (H - root.offsetTop - sheet.h * sheet.scale) / 2 : 6, scale: sheet.scale }
       : { x: wide ? axis - sheet.w * cs / 2 : spot.x, y: wide ? Math.max(8, (room - ph - sheet.h * cs) / 2 - 8) : spot.y, scale: cs, turn: wide ? 2 : 0, ...folder && (wide ? { x: W + 80, seen: 0 } : { y: H + 40, seen: 0 }) } })
+    // on phones the resting CV is a card with its opening lines, never cut off by the edge of the screen
+    const top_ = cv.querySelector('header'); cv.style.height = (wide || now.cv ? sheet.h : Math.min(sheet.h, fh / cs, top_.offsetTop + top_.offsetHeight + 24)) + 'px'
     cv.classList.toggle('open', !!now.cv); cv.lastElementChild.hidden = !!now.cv
     cv.inert = !!folder; cv.firstElementChild.inert = !now.cv
 

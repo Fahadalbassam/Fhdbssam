@@ -35,9 +35,10 @@ void main() {
   float day = uPaper > .5 ? 1. : clamp((uFront - reach) / 520., 0., 1.);
   day = floor(day * 255. + .5) / 255.; // as it will be stored, so both passes agree on which side of the edge a cell is
   float still = smoothstep(.2, .8, day), light[6]; float top = 0., red = 0., weight = 0., body = 0.;
+  float near = uPaper > .5 ? 0. : smoothstep(-220., -10., uFront - reach); // the light is close: leaves, lotus and lettering melt into the water before it reaches them
   for (int k = 0; k < 6; k++) {
     vec2 p = (cell + (vec2(k % 2, k / 2) + .5) / vec2(2, 3)) * uCell, g = slope(p), q = p + g / (1. + length(g) * 2.2) * uCell.x * 8. + vec2(noise(vec2(uTime * .5, p.y * .03)) - .5, 0) * uCell.x * 1.6 * (1. - still);
-    vec4 s = texture(uScene, q / uSize);
+    vec4 s = texture(uScene, q / uSize); s.a *= 1. - near * (1. - smoothstep(.02, .1, s.b));
     float crest = smoothstep(.012, .3, dot(g, vec2(-.6, -.8))), dip = smoothstep(.02, .4, dot(g, vec2(.6, .8)));
     float n = noise(vec2(p.x * .011 + uTime * .09, p.y * .034 - uTime * .05)) * .65 + noise(vec2(p.x * .027 - uTime * .13, p.y * .08)) * .35;
     float line = smoothstep(.035, .0, abs(n - .5));
@@ -155,6 +156,10 @@ export function asciiWater(canvas, { paper = false } = {}) {
       const marks = new Uint8Array(columns * lines * 4)
       gl.bindFramebuffer(gl.FRAMEBUFFER, target); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, cells, 0); gl.readPixels(left, top, columns, lines, gl.RGBA, gl.UNSIGNED_BYTE, marks)
       return { now: cut(now), old: cut(old), part, marks }
+    },
+    take(from, left, top, columns, lines) { // the other way round: a small sheet becomes a part of this one
+      for (let y = 0; y < lines * 2; y++) for (let x = 0; x < columns; x++) { const i = (y + top * 2) * nx + x + left; if (i >= 0 && i < now.length) { now[i] = from.now[y * columns + x]; old[i] = from.old[y * columns + x] } }
+      part = from.part; gl.bindTexture(gl.TEXTURE_2D, cells); gl.texSubImage2D(gl.TEXTURE_2D, 0, left, top, columns, lines, gl.RGBA, gl.UNSIGNED_BYTE, from.marks)
     },
     carryOn(from) { now = from.now; old = from.old; part = from.part; gl.bindTexture(gl.TEXTURE_2D, cells); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, from.marks) },
     clear() { pen.setTransform(1, 0, 0, 1, 0, 0); pen.clearRect(0, 0, art.width, art.height); pen.setTransform(art.width / W, 0, 0, art.height / H, 0, 0) },

@@ -6,6 +6,7 @@
     "dev": "vite --port 5188 --strictPort",
     "build": "vite build",
     "build:portfolio": "vite build --config vite.portfolio.js",
+    "build:room": "vite build --config vite.room.js",
     "preview": "vite preview --port 5189 --strictPort"
   },
   "dependencies": {
