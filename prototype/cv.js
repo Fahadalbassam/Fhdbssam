@@ -1,4 +1,4 @@
-// PROTOTYPE. The CV as a page. The phone number and email are left out on purpose: this file is public.
+// The CV as a page. The phone number and email are left out on purpose: this file is public.
 export const CV = {
   en: {
     name: 'Fahad Al-Bassam', place: 'Dammam, Saudi Arabia',

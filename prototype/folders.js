@@ -1,4 +1,4 @@
-// PROTOTYPE. The folder desktop, shared by the PC screen in the room and by portfolio.html.
+// The folder desktop, shared by the PC screen in the room and by portfolio.html.
 // It is all one space: a folder's files spread out above it, and a file grows into view from where it sits.
 import { FOLDERS } from './content.js'
 import { t, rtl, onLanguage, fileCount } from './i18n.js'

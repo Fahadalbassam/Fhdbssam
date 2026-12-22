@@ -1,4 +1,4 @@
-// PROTOTYPE. Arabic text, keyed by the English it replaces.
+// Arabic text, keyed by the English it replaces.
 export default {
   // places and controls
   "Fahad's room": 'غرفة فهد', 'Room': 'الغرفة', 'PC': 'الكمبيوتر', 'TV': 'التلفزيون', 'TV + PS2': 'التلفزيون والبلايستيشن', 'Medals': 'الميداليات', 'Wardrobe': 'الدولاب', 'Homelab': 'السيرفر', 'Al Qadsiah scarf': 'شال القادسية', 'PS2': 'بلايستيشن 2',
@@ -6,9 +6,9 @@ export default {
   'Al Qadsiah': 'القادسية', 'The Khobar club, since 1967.': 'نادي الخبر منذ 1967.',
   'Powerlifting medals and hackathon badges. Pick one to see it up close.': 'ميداليات القوة البدنية وبطاقات الهاكاثونات. اختر واحدة لتراها عن قرب.',
   'Six records I keep coming back to. Pick one to play it.': 'ست أسطوانات أرجع لها دائمًا. اختر واحدة لتشغيلها.',
-  'Drag the disc to spin it.': 'اسحب القرص لتدويره.', 'Drag to spin': 'اسحب للتدوير', 'All medals': 'كل الميداليات', 'Open in Spotify': 'افتح في سبوتيفاي', 'Put it back': 'أعدها مكانها',
-  'Put it back and turn on the TV': 'أعد القرص وشغّل التلفزيون', 'Open the PS2': 'افتح البلايستيشن', 'Stop': 'إيقاف', 'Stop the music': 'إيقاف الموسيقى', 'Music': 'الموسيقى',
-  'Close project': 'أغلق المشروع', 'Close photo': 'أغلق الصورة', 'Close': 'إغلاق', 'Close folder': 'أغلق المجلد', 'Close file': 'أغلق الملف',
+  'Drag the disc to spin it.': 'اسحب القرص لتدويره.', 'Drag to spin': 'اسحب للتدوير', 'All medals': 'كل الميداليات', 'Previous medal': 'الميدالية السابقة', 'Next medal': 'الميدالية التالية', 'Open in Spotify': 'افتح في سبوتيفاي', 'Put it back': 'أعدها مكانها',
+  'Put it back and turn on the TV': 'أعد القرص وشغّل التلفزيون', 'Open the PS2': 'افتح البلايستيشن', 'Opening the room…': 'نفتح الغرفة…', 'Tilt to look': 'أمِل الجوال للنظر', 'Stop': 'إيقاف', 'Stop the music': 'إيقاف الموسيقى', 'Music': 'الموسيقى',
+  'Close project': 'أغلق المشروع', 'Close': 'إغلاق', 'Close folder': 'أغلق المجلد', 'Close file': 'أغلق الملف',
   'My part:': 'دوري:', 'Next project': 'المشروع التالي', 'Open portfolio': 'افتح الموقع', 'Visit my room': 'زر غرفتي', 'Pick a case to play it': 'اختر علبة لتشغيلها', 'Details': 'التفاصيل', 'PC screen': 'شاشة الكمبيوتر', 'Places in the room': 'أماكن الغرفة',
   "3D model of Fahad's childhood room. Use the buttons below to move around it.": 'مجسم ثلاثي الأبعاد لغرفة طفولة فهد. استخدم الأزرار بالأسفل للتنقل.',
   // records
@@ -19,9 +19,9 @@ export default {
   'Local models': 'النماذج المحلية', 'Running': 'يعمل', 'Training': 'قيد التدريب', 'Assistant': 'المساعد', 'Coding': 'البرمجة', 'Daily tasks': 'المهام اليومية', 'Training on daily tasks': 'التدريب على المهام اليومية', 'Error, going down': 'الخطأ ينخفض', 'Income': 'الدخل',
   'Investment tracker': 'متتبع الاستثمارات', 'Total value': 'القيمة الإجمالية', 'Return': 'العائد', 'Portfolio': 'المحفظة', 'Market': 'السوق', 'Saudi shares': 'أسهم سعودية', 'Global funds': 'صناديق عالمية', 'Sukuk': 'صكوك', 'Gold': 'ذهب', 'Cash': 'نقد', 'SAR': 'ريال',
   // medals
-  'Last Man Standing 2023': 'Last Man Standing 2023', 'Powerlifting medal, GRIP competition': 'ميدالية قوة بدنية، بطولة GRIP', '2nd place, Over Power 2024': 'المركز الثاني، Over Power 2024', 'Powerlifting medal, 83 kg junior': 'ميدالية قوة بدنية، وزن 83 كجم، فئة الناشئين',
-  '210 kg': '210 كجم', 'squat': 'سكوات', '142.5 kg': '142.5 كجم', 'bench': 'بنش', '270 kg': '270 كجم', 'deadlift': 'ديدلفت', '622.5 kg': '622.5 كجم', 'total, a meet best': 'المجموع، أفضل رقم لي في بطولة', 'See the post on Instagram': 'شاهد المنشور في إنستغرام', 'Close-up of the Over Power 2024 second place medal': 'صورة مقربة لميدالية المركز الثاني في Over Power 2024',
-  'The Kingdom Powerlifting 2024': 'The Kingdom Powerlifting 2024', 'Powerlifting medal, with the badge I competed in': 'ميدالية قوة بدنية، مع البطاقة التي شاركت بها', 'Thunder Dome, junior category. The badge is from taking part, and the medal came after I competed.': 'Thunder Dome، فئة الناشئين. البطاقة للمشاركة، والميدالية بعد المنافسة.', 'Fahad on the podium wearing this medal and badge': 'فهد على المنصة مع الميدالية والبطاقة',
+  '3rd place, Last Man Standing 2023': 'المركز الثالث، Last Man Standing 2023', 'Powerlifting medal, 83 kg sub-junior': 'ميدالية قوة بدنية، وزن 83 كجم، فئة السب جونيور', '2nd place, Over Power 2024': 'المركز الثاني، Over Power 2024', 'Powerlifting medal, 83 kg junior': 'ميدالية قوة بدنية، وزن 83 كجم، فئة الجونيور',
+  '210 kg': '210 كجم', 'squat': 'سكوات', '142.5 kg': '142.5 كجم', 'bench': 'بنش', '270 kg': '270 كجم', 'deadlift': 'ديدلفت', '622.5 kg': '622.5 كجم', 'total': 'المجموع', 'total, a meet best': 'المجموع، أفضل رقم لي في بطولة', 'See the post on Instagram': 'شاهد المنشور في إنستغرام', 'Close-up of the Over Power 2024 second place medal': 'صورة مقربة لميدالية المركز الثاني في Over Power 2024',
+  '2nd place, The Kingdom Powerlifting 2024': 'المركز الثاني، The Kingdom Powerlifting 2024', '200 kg': '200 كجم', '120 kg': '120 كجم', '240 kg': '240 كجم', '560 kg': '560 كجم', '215 kg': '215 كجم', '147.5 kg': '147.5 كجم', '252.5 kg': '252.5 كجم', '615 kg': '615 كجم', 'Fahad on the podium wearing this medal and badge': 'فهد على المنصة مع الميدالية والبطاقة',
   'agentX 2026': 'agentX 2026', 'Finalist, Logistics & Ports track': 'ضمن المتأهلين للنهائي، مسار الخدمات اللوجستية والموانئ', 'FARQ Hackathon 2026': 'هاكاثون فرق 2026', 'Finalist, 7th of 170 teams, with MegaByters': 'ضمن المتأهلين للنهائي، المركز 7 من 170 فريقًا، مع فريق MegaByters',
   // hackathon projects
   'Suhail': 'سهيل', 'agentX finalist': 'متأهل للنهائي في agentX', 'Logistics & Ports track, 2026': 'مسار الخدمات اللوجستية والموانئ، 2026',
@@ -43,7 +43,7 @@ export default {
   'Homepage': 'الصفحة الرئيسية', 'Listings': 'المعروضات', 'Seller dashboard': 'لوحة البائع',
   'with Auth.js': 'مع Auth.js', 'Payments': 'الدفع', 'and shipping APIs': 'والربط مع الشحن', 'Top 10 security practices': 'ممارسات الأمان العشر', 'Full-stack development, including the payment and shipping integrations': 'التطوير الكامل، ومنه الربط مع الدفع والشحن',
   // the timetable on the TV
-  'Sun': 'الأحد', 'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Networks': 'الشبكات', 'AI': 'الذكاء', 'Databases': 'قواعد البيانات', 'Statistics': 'الإحصاء', 'Mobile': 'الجوال', 'Ethics': 'الأخلاقيات', 'Networks lab': 'معمل الشبكات', 'Mobile lab': 'معمل الجوال', 'Clash': 'تعارض', 'Clashes and long breaks fixed': 'بلا تعارض ولا فراغات طويلة', 'By hand: clashes and long breaks': 'يدويًا: تعارض وفراغات طويلة',
+  'Sun': 'الأحد', 'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Networks': 'الشبكات', 'Statistics': 'الإحصاء', 'Mobile': 'الجوال', 'Ethics': 'الأخلاقيات', 'Networks lab': 'معمل الشبكات', 'Mobile lab': 'معمل الجوال', 'Clash': 'تعارض', 'Clashes and long breaks fixed': 'بلا تعارض ولا فراغات طويلة', 'By hand: clashes and long breaks': 'يدويًا: تعارض وفراغات طويلة',
   // folders
   'Fahad Al-Bassam': 'فهد البسام', 'Computer science student, Dammam': 'أدرس علوم الحاسب في الدمام', 'Hackathons': 'الهاكاثونات', 'Projects': 'المشاريع', 'Certificates': 'الشهادات', 'About': 'عني', 'Code on GitHub': 'الكود على GitHub',
   'agentX 2026, finalist': 'agentX 2026، متأهل للنهائي', 'Under 1 min instead of up to 5 working days': 'أقل من دقيقة بدلًا من مدة تصل إلى 5 أيام عمل', '~46 sec for one agent to finish a case': 'حوالي 46 ثانية لينهي الوكيل حالة واحدة', '4 agents investigate in parallel': '4 وكلاء يحققون بالتوازي', 'My part: Infrastructure, synthetic data, testing, UI/UX and the logo': 'دوري: البنية التحتية والبيانات الاصطناعية والاختبار وتصميم الواجهة والشعار',

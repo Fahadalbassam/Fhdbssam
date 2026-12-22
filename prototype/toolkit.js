@@ -1,4 +1,4 @@
-// PROTOTYPE. The Toolkit folder: what Fahad works with, and which projects used it.
+// The Toolkit folder: what Fahad works with, and which projects used it.
 // Each tool is [name, logo file in public/logos, ids of the projects that used it]. "also" is for things without a logo.
 const jnbk = 'jnbk-sa', planner = 'student-planner', regi = 'regi', career = 'careerfinder-ai', pricing = 'option-pricing', parts = 'gulf-parts', ferrari = 'ferrari-dealership'
 export const TOOLKIT = ['Toolkit', null, [

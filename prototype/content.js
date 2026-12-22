@@ -1,4 +1,4 @@
-// PROTOTYPE. Everything written about Fahad's work, in one place, for the TV, the PC and the portfolio page.
+// Everything written about Fahad's work, in one place, for the TV, the PC and the portfolio page.
 const gh = repo => ['Code on GitHub', `https://github.com/Fahadalbassam/${repo}`]
 export const PROJECTS = {
   suhail: {

@@ -1,4 +1,4 @@
-// PROTOTYPE. The portfolio: folders, files and the CV all lie in one white space.
+// The portfolio: folders, files and the CV all lie in one white space.
 // Opening something never leaves the page. Every object gets a new place, and CSS springs carry it there.
 // What is open lives in the address (#projects/regi), so the Back button and shared links work.
 import { FOLDERS } from './content.js'

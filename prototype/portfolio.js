@@ -1,4 +1,4 @@
-// PROTOTYPE. Starts the portfolio page.
+// Starts the portfolio page.
 import { mountSpace } from './space.js'
 import { openingPond } from './pond.js'
 import { t, onLanguage, languageButton } from './i18n.js'

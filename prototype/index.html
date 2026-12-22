@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fahad's room</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/folders.css">
+<link rel="stylesheet" href="/room.css">
+</head>
+<body>
+<canvas id="room" ></canvas>
+<p id="loading" role="status"></p>
+<div id="opts">
+  <div id="music" role="region" hidden><div id="player"></div><button id="stop"></button></div>
+  <button class="glass" id="tilt" hidden></button>
+  <button class="glass" id="lang"></button>
+</div>
+<section id="card" class="glass" inert></section>
+<section id="pc"></section>
+<div id="bottom">
+  <div id="caption" class="glass" hidden><div id="text" aria-live="polite"></div><div id="actions"></div></div>
+  <nav id="dock" class="glass"></nav>
+</div>
+<div id="tip" class="glass"></div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// PROTOTYPE. English is the source text; ar.js holds the Arabic for each string.
+// English is the source text; ar.js holds the Arabic for each string.
 import AR from './ar.js'
 
 const kept = { get() { try { return localStorage.getItem('lang') } catch { return null } }, set(v) { try { localStorage.setItem('lang', v) } catch { /* blocked storage: the choice lasts for this visit */ } } }
