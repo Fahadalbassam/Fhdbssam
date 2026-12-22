@@ -1,0 +1,57 @@
+// PROTOTYPE. Everything written about Fahad's work, in one place, for the TV, the PC and the portfolio page.
+const gh = repo => ['Code on GitHub', `https://github.com/Fahadalbassam/${repo}`]
+export const PROJECTS = {
+  suhail: {
+    name: 'Suhail', color: '#eef6f2', logo: '/art/suhail.png', logoW: 0.78,
+    place: 'agentX finalist', track: 'Logistics & Ports track, 2026',
+    text: 'AI agents that investigate a stuck shipment before it becomes a complaint, then leave the decision to a person.',
+    facts: [['Under 1 min', 'instead of up to 5 working days'], ['~46 sec', 'for one agent to finish a case'], ['4 agents', 'investigate in parallel']],
+    role: 'Infrastructure, synthetic data, testing, UI/UX and the logo',
+  },
+  farq: {
+    name: 'Jadwal', arabic: 'جدول', short: 'Jadwal, FARQ Hackathon', color: '#e8621f', logo: '/art/farq-word.png', logoW: 0.74,
+    place: '7th of 170 teams', track: 'FARQ Hackathon finalist with team MegaByters, October 2026',
+    text: 'University registration offices still build timetables mostly by hand, and students end up with clashes and long breaks between classes. Jadwal builds the timetables and fixes both.',
+    facts: [['Under 5 min', 'instead of about 2 weeks'], ['Shorter gaps', 'aimed at the usual 3-hour breaks']],
+    role: 'UI/UX and user experience',
+  },
+  jnbk: {
+    name: 'JNBK.sa', color: '#f6efe2', logo: '/art/jnbk.png', logoW: 0.62,
+    place: 'Personal project', track: 'Full-stack developer',
+    text: 'An online store I built myself, connected to a payment gateway and shipping companies, with email updates and one-time verification codes.',
+    facts: [['Next.js', 'with Auth.js'], ['Payments', 'and shipping APIs'], ['OWASP', 'Top 10 security practices']],
+    role: 'Full-stack development, including the payment and shipping integrations',
+  },
+}
+const facts = p => p.facts.map(([a, b]) => `${a} ${b}`)
+const { suhail, farq, jnbk } = PROJECTS
+const bands = [['Listening', 9], ['Reading', 6.5], ['Writing', 6], ['Speaking', 6.5]]
+
+// img fills the card; mark is a short text used when there is no picture
+export const FOLDERS = [
+  ['Hackathons', '#e2674a', [
+    { title: 'Suhail', tag: 'agentX 2026, finalist', img: 'suhail', text: suhail.text, points: [...facts(suhail), `My part: ${suhail.role}`] },
+    { title: 'Jadwal', tag: 'FARQ 2026, 7th of 170 teams', img: 'farq', text: farq.text, points: [...facts(farq), 'Certificate: finalist, among the top 25 teams from more than 650 participants', `My part: ${farq.role}`] },
+    { title: 'Consulting Championship', tag: 'Top 200 teams, 2026', img: 'champ', text: 'A consulting case competition, held with Aramco, Strategic Gears, Deloitte, Accenture and AlixPartners.', points: ['Advanced to the top 200 teams', '8 CPD hours', 'December 2026'] },
+    { title: 'agentX certificate', tag: 'Logistics & Ports track', img: 'agentx', text: 'Recognition for taking part in the in-person stage of the agentX 2026 AI hackathon, where we built Suhail.', points: [] },
+  ]],
+  ['Projects', '#e0a53a', [
+    { title: 'JNBK.sa', tag: 'Personal project', logo: '/art/jnbk.png', bg: '#f7efe2', text: jnbk.text, points: [...facts(jnbk), 'Email workflows with Resend'] },
+    { title: 'Student Planner', tag: 'Mobile apps course', img: 'planner', text: 'An Android app that keeps tasks, deadlines and the weekly class schedule in one place, and reminds you before each one.', points: ['Java and XML, with data stored on the phone in SQLite', 'Reminders with Done and Snooze buttons', 'Home-screen widget with the next class', 'Team project'], link: gh('Mobile') },
+    { title: 'Regi', tag: 'Automata course', mark: 'Regi', bg: '#dfe9f6', text: 'Builds group timetables from the registration office’s own workbook, including rooms and doctors.', points: ['About 20 seconds, against about two weeks by hand', 'Finds clash-free timetables for irregular students', 'Explains anything it could not do as asked', 'Python'], link: gh('Regi') },
+    { title: 'CareerFinder.ai', tag: 'AI course', mark: 'CF', bg: '#e4e0f3', text: 'Recommends co-ops and internships to Saudi computing students by major, skills and interests.', points: ['TF-IDF text features with logistic regression', 'Dataset we built ourselves', 'FastAPI and Next.js'], link: gh('Career') },
+    { title: 'Option pricing', tag: 'Algorithms course', img: 'algo', text: 'Compares two ways of pricing European call options: the Black-Scholes formula and Monte Carlo simulation.', points: ['Measures both runtime and accuracy', '44,816 cleaned SPY option records', 'FastAPI and Next.js'], link: gh('Algo') },
+    { title: 'Gulf Parts', tag: 'Web course', mark: 'GP', bg: '#e6e6e4', text: 'A demo car parts store where customers browse, fill a cart and check out, and admins manage products and orders.', points: ['Next.js storefront and admin pages', 'PHP backend with MongoDB'], link: gh('Web') },
+    { title: 'Ferrari dealership', tag: 'Software engineering course', mark: '3D', bg: '#f6d9d4', text: 'A demo dealership site, built sprint by sprint to practise working in Agile.', points: ['Three.js test-drive page', 'Google and GitHub sign-in, with two-step verification', 'Next.js'] },
+  ]],
+  ['Certificates', '#4f8a6d', [
+    { title: 'PCEP', tag: 'Python Institute, 2025', img: 'pcep', text: 'Certified Entry-Level Python Programmer.', points: ['June 2025'] },
+    { title: 'Scrum Foundation', tag: 'Certiprof, 2026', img: 'scrum', text: 'Scrum Foundation Professional Certification (SFPC).', points: ['May 2026, valid to May 2027'] },
+    { title: 'IELTS Academic', tag: 'Band 7.0, C1', mark: '7.0', bg: '#f6dfd8', bands, text: 'Overall band 7.0, CEFR level C1.', points: ['August 2023'] },
+  ]],
+  ['About', '#4a6fb5', [
+    { title: 'Studying', tag: 'Computer science', mark: 'CS', bg: '#dfe6f3', text: 'B.S. in Computer Science at Imam Abdulrahman Bin Faisal University.', points: ['Expected graduation: June 2027', 'Experience leading university project teams', 'Interested in software engineering, infrastructure and financial technology'] },
+    { title: 'Looking for', tag: 'Summer 2027 co-op', mark: '2027', bg: '#f7e6c8', text: 'An internship or cooperative training of eight weeks or longer.', points: ['DevOps and cloud engineering', 'Infrastructure engineering', 'DevSecOps and application security', 'Full-stack and backend development', 'Financial technology and trading systems'] },
+    { title: 'Freelancing', tag: 'Available for projects', mark: '</>', bg: '#dcebe2', text: 'I take on independent projects alongside my university studies.', points: ['Website design and development', 'Landing pages and personal portfolios', 'UI/UX design and prototyping', 'Business websites and web applications', 'API and third-party integrations', 'Domain, hosting and deployment setup', 'Workflow automation', 'Logo and visual identity design'] },
+  ]],
+]

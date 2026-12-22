@@ -1,0 +1,64 @@
+.desk { container-type: inline-size; position: relative; height: 100%; color: #2b241c }
+.desk button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer }
+.desk header { transition: opacity .25s }
+.desk header.away { opacity: 0 }
+.desk h1 { font-size: clamp(24px, 5.4cqw, 46px); line-height: 1.12; font-weight: 650 } .desk h1:lang(en) { letter-spacing: -.015em } .desk h1:lang(ar) { line-height: 1.4 }
+.desk header p { color: #574a3c; font-size: clamp(15px, 2.2cqw, 19px); margin-top: 4px }
+.desk ul { list-style: none; padding: 0; margin: 0 }
+.desk .folder, .desk .file { position: absolute; left: 0; top: 0; transition: transform .5s cubic-bezier(.2,.9,.25,1), opacity .3s }
+.desk.jump * { transition: none !important }
+
+.folder { text-align: center; perspective: 500px; z-index: 1 }
+.folder.on { z-index: 3 } .folder.away { opacity: .22 } .folder.away:is(:hover, :focus-visible) { opacity: .6 }
+.desk.narrow .folder.away { opacity: 0; visibility: hidden } /* no room beside the open one */
+.folder .art { position: relative; display: block; aspect-ratio: 1.25; margin-bottom: 6px }
+.folder i { position: absolute; border-radius: 9px }
+.folder .back { inset: 14% 0 0; background: color-mix(in srgb, var(--c), #000 22%) }
+.folder .tab { left: 0; top: 5%; width: 42%; height: 20%; background: color-mix(in srgb, var(--c), #000 22%) }
+.folder .paper { background: #fffdf8; border: 1px solid #00000018; inset: 8% 12% 30%; transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .2s }
+.folder .p2 { inset: 12% 18% 30% 8%; rotate: -3deg }
+.folder .front { inset: 30% 0 0; background: linear-gradient(#ffffff30, #ffffff00 40%), var(--c); transform-origin: bottom; transition: transform .3s cubic-bezier(.2,.8,.2,1) }
+.folder:is(:hover, :focus-visible) .front { transform: rotateX(-28deg) }
+.folder:is(:hover, :focus-visible) .paper { transform: translateY(-14%) }
+.folder.on .front { transform: rotateX(-42deg) }
+.folder.on .paper { transform: translateY(-40%); opacity: 0 }
+.folder b { display: block; font-weight: 600; line-height: 1.3 } .folder small { color: #574a3c; font-size: 13px }
+
+.file { z-index: 2; background: #fffdf8; border-radius: 14px; box-shadow: 0 1px 2px #3a261a22, 0 14px 34px #3a261a30; opacity: 0; visibility: hidden }
+.desk ul:not(.on) .file { transition: transform .32s cubic-bezier(.5,0,.6,.4), opacity .2s .12s, visibility 0s .32s }
+.desk ul.on .file { opacity: 1; visibility: visible }
+.file button { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; text-align: start }
+.file button:hover { box-shadow: 0 0 0 2px #2b241c }
+.file .thumb { flex: 1; min-height: 0; display: grid; place-items: center; font-size: 28px; font-weight: 700; color: #2b241ccc }
+.file .thumb img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top }
+.file .thumb img.logo { object-fit: contain; object-position: center; padding: 10% 18% }
+.file .words { padding: 9px 13px 11px; font-size: 13.5px; line-height: 1.35; border-top: 1px solid #0000000f }
+.file .words b { display: block; font-size: 15.5px } .file .words span { color: #574a3c }
+.file.small .words { padding: 5px 10px 7px; font-size: 12px } .file.small .words b { font-size: 13.5px } .file.small .words :is(b, span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block }
+.file.small .thumb { font-size: 21px }
+.file.row button { flex-direction: row; align-items: stretch }
+.file.row .thumb { flex: 0 0 112px; font-size: 20px } .file.row .words { align-self: center; border: 0 }
+
+/* one file, opened in the same space */
+.sheet { position: absolute; inset: 0; z-index: 5; display: grid; grid-template-columns: 1.25fr 1fr; overflow: hidden; background: #fffdf8; border-radius: 18px; box-shadow: 0 20px 60px #3a261a45; transform-origin: 0 0 }
+.sheet[hidden] { display: none }
+.sheet .visual { min-width: 0; min-height: 0; display: grid; place-items: center; padding: 18px; font-size: clamp(40px, 10cqw, 84px); font-weight: 700; color: #2b241ccc; overflow: hidden }
+.sheet .visual img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; box-shadow: 0 4px 18px #3a261a30 } .sheet .visual img.logo { box-shadow: none; width: 70% }
+.sheet .about { overflow: auto; padding: 24px 26px; font-size: 15px; line-height: 1.5 }
+.sheet h2 { font-size: 26px; line-height: 1.15; padding-inline-end: 44px } .sheet h2:lang(ar) { line-height: 1.45 } .sheet .about:lang(ar) { font-size: 16px; line-height: 1.75 } .sheet .tag { color: #6b5a49; margin: 2px 0 12px }
+.sheet .about ul { margin: 12px 0 0; padding-inline-start: 18px; list-style: disc } .sheet .about li { margin-top: 5px }
+.sheet a { display: inline-flex; align-items: center; min-height: 40px; margin-top: 16px; padding: 0 16px; border-radius: 20px; background: #2b241c; color: #fffaf2; text-decoration: none; font-weight: 600 }
+.sheet .shut { position: absolute; top: 14px; inset-inline-end: 14px; width: 40px; height: 40px; border-radius: 50%; background: #efe4d3; font-size: 24px; line-height: 1 }
+.bands { width: min(100%, 380px); font-size: 17px; display: grid; gap: 16px }
+.bands div { display: grid; grid-template-columns: 90px 1fr 36px; align-items: center; gap: 12px } .bands span { font-weight: 500 }
+.bands i { height: 12px; border-radius: 6px; background: linear-gradient(90deg, #c2483c calc(var(--s) * 100%), #ffffffb0 0) } [dir=rtl] .bands i { scale: -1 1 }
+.narrow .sheet { grid-template-columns: 1fr; grid-template-rows: 42% 1fr } .narrow .sheet .about { padding: 16px 18px }
+
+/* the browser window around it, on the PC */
+.browser { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 10px; background: #fff8ee; border-bottom: 1px solid #0000001a; color: #2b241c }
+.browser button { width: 36px; height: 36px; border-radius: 10px; font-size: 20px; line-height: 1; color: #2b241c }
+.browser button:disabled { opacity: .3; cursor: default } .browser button:not(:disabled):hover { background: #0000000f }
+.browser a { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 34px; padding: 0 14px; border-radius: 17px; background: #efe4d3; color: inherit; text-decoration: none; font-size: 14px }
+.out { display: inline-block } [dir=rtl] .out { scale: -1 1 } /* the arrow points outwards in both directions */
+.browser a:hover { background: #e6d8c2 } .browser a span { color: #574a3c; font-size: 13px; white-space: nowrap }
+@media (prefers-reduced-motion: reduce) { .desk *, .desk { transition: none !important } }

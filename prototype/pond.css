@@ -1,0 +1,12 @@
+/* The opening and the small pond it leaves behind. */
+#opening { position: fixed; inset: 0; z-index: 50; overflow: hidden; touch-action: none; user-select: none; cursor: pointer }
+#opening canvas, #pool canvas { display: block }
+#opening button { position: absolute; min-height: 44px; padding: 0 14px; color: #cfdcdf; font-size: 14px; transition: opacity .3s }
+#opening button:hover { color: #fff } #opening button:focus-visible { outline-color: #cfdcdf }
+#opening .skip { top: 16px; inset-inline-end: 34px } #opening .tongue { top: 16px; inset-inline-start: 34px }
+#opening .enter { bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0; white-space: nowrap }
+#opening.falling { cursor: auto } #opening.falling button { opacity: 0; pointer-events: none }
+#pool { position: fixed; z-index: 1; transition: opacity .28s }
+#pool.under { visibility: hidden }
+#space.opened ~ #pool { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s }
+@media (max-width: 899px), (max-height: 495px) { #opening .skip { inset-inline-end: 8px } #opening .tongue { inset-inline-start: 8px } }
