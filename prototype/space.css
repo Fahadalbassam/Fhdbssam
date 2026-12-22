@@ -55,6 +55,12 @@ ul, ol { list-style: none; padding: 0 }
 .hit { position: absolute; inset: 0; border-radius: inherit } .hit[hidden] { display: none } .hit:focus-visible { outline-width: calc(2px / var(--k, 1)); outline-offset: calc(3px / var(--k, 1)) } .item { --k: 1 }
 .tiny .front small { display: none } .folder:is(:hover, :focus-visible) { opacity: 1 !important }
 .pic img { display: block; width: 100%; height: 100%; object-fit: cover } .pic.logo { background: #f7efe2 } .pic.logo img { object-fit: contain; padding: 15% }
+/* several pictures in one file */
+.shots .body { position: relative; display: grid; grid-template-rows: 1fr auto; gap: 9px; padding: 9px }
+.stage { position: relative; min-height: 0 } .stage img { position: absolute; inset: 0; border-radius: 5px; box-shadow: 0 0 0 1px #11131814; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s } .stage img.on { opacity: 1; visibility: visible; transition: opacity .3s }
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 18px) / 3); justify-content: center; gap: 9px } .strip button { aspect-ratio: 1600 / 791; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px #11131824 } .strip button[aria-pressed=true] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2f55d4 } .strip button:not([aria-pressed=true]):hover { box-shadow: 0 0 0 2px #a3a7b0 }
+.strip button:focus-visible { outline-width: calc(2px / var(--k, 1)); outline-offset: 3px }
+.shots .cover { position: absolute; inset: 0; transition: opacity .35s } .shots .cover img { object-fit: contain; padding: 15% } .shots.open .cover { opacity: 0; pointer-events: none }
 .cap { z-index: 3; font-size: 13px; line-height: 1.35; color: var(--soft); cursor: pointer }
 .cap :is(b, span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .cap b { color: var(--ink); font-size: 14.5px; font-weight: 500 }
 html[lang=ar] .cap { line-height: 1.5 } html[lang=ar] .cap :is(b, span) { padding-bottom: .3em; margin-bottom: -.3em } /* room for the tails of letters like ي */

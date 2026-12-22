@@ -18,7 +18,7 @@ export const PROJECTS = {
   jnbk: {
     name: 'JNBK.sa', color: '#f6efe2', logo: '/art/jnbk.png', logoW: 0.62,
     place: 'Personal project', track: 'Full-stack developer',
-    text: 'An online store I built myself, connected to a payment gateway and shipping companies, with email updates and one-time verification codes.',
+    text: 'A marketplace for products and services, built alone as an alternative to Haraj, with payment inside the platform. Never launched to the public.',
     facts: [['Next.js', 'with Auth.js'], ['Payments', 'and shipping APIs'], ['OWASP', 'Top 10 security practices']],
     role: 'Full-stack development, including the payment and shipping integrations',
   },
@@ -27,7 +27,7 @@ const facts = p => p.facts.map(([a, b]) => `${a} ${b}`)
 const { suhail, farq, jnbk } = PROJECTS
 const bands = [['Listening', 9], ['Reading', 6.5], ['Writing', 6], ['Speaking', 6.5]]
 
-// img fills the card; mark is a short text used when there is no picture
+// img fills the card; mark is a short text used when there is no picture; shots are [picture, name], seen once the file is open
 export const FOLDERS = [
   ['Hackathons', '#e2674a', [
     { title: 'Suhail', tag: 'agentX 2026, finalist', img: 'suhail', text: suhail.text, points: [...facts(suhail), `My part: ${suhail.role}`] },
@@ -36,7 +36,10 @@ export const FOLDERS = [
     { title: 'agentX certificate', tag: 'Logistics & Ports track', img: 'agentx', text: 'Recognition for taking part in the in-person stage of the agentX 2026 AI hackathon, where we built Suhail.', points: [] },
   ]],
   ['Projects', '#e0a53a', [
-    { title: 'JNBK.sa', tag: 'Personal project', logo: '/art/jnbk.png', bg: '#f7efe2', text: jnbk.text, points: [...facts(jnbk), 'Email workflows with Resend'] },
+    { title: 'JNBK.sa', tag: 'Personal project', logo: '/art/jnbk.png', bg: '#f7efe2', shots: [['/art/files/jnbk-home.jpg', 'Homepage'], ['/art/files/jnbk-listings.jpg', 'Listings'], ['/art/files/jnbk-service-packages.jpg', 'Seller dashboard']],
+      text: jnbk.text, points: ['Next.js with Auth.js', 'Neoleap payments and shipping companies including SMSA and OTO, integrated from their documentation', 'OWASP Top 10 security practices', 'Learned Socket.IO, Docker, CI/CD, least privilege and secure infrastructure', 'Email workflows with Resend'] },
+    { title: 'Selah', tag: 'Graduation project', logo: '/art/files/selah-logo.png', bg: '#f1f1f2', shots: [['/art/files/selah-light.jpg', 'Project progress, light'], ['/art/files/selah-dark.jpg', 'Meeting page, dark']],
+      text: 'A platform where a consulting firm and its clients follow each recommendation through to finished work: owner, deadline, evidence, review and sign-off.', points: ['Arabic first, with English on every screen, in light and dark', 'Each person sees only what they are allowed to, checked again inside the database', 'An AI assistant on a local model that answers from permitted files and cites them', 'Next.js, PostgreSQL, FastAPI and Docker', 'Team of six, tested on made-up data and not in use by real clients'] },
     { title: 'Student Planner', tag: 'Mobile apps course', img: 'planner', text: 'An Android app that keeps tasks, deadlines and the weekly class schedule in one place, and reminds you before each one.', points: ['Java and XML, with data stored on the phone in SQLite', 'Reminders with Done and Snooze buttons', 'Home-screen widget with the next class', 'Team project'], link: gh('Mobile') },
     { title: 'Regi', tag: 'Automata course', pic: '/pictures/regi.svg', bg: '#dfe9f6', text: 'Builds group timetables from the registration office’s own workbook, including rooms and doctors.', points: ['About 20 seconds, against about two weeks by hand', 'Finds clash-free timetables for irregular students', 'Explains anything it could not do as asked', 'Python'], link: gh('Regi') },
     { title: 'CareerFinder.ai', tag: 'AI course', pic: '/pictures/careerfinder.svg', bg: '#e4e0f3', text: 'Recommends co-ops and internships to Saudi computing students by major, skills and interests.', points: ['TF-IDF text features with logistic regression', 'Dataset we built ourselves', 'FastAPI and Next.js'], link: gh('Career') },

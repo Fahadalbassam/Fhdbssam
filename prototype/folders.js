@@ -75,7 +75,7 @@ export function mountFolders(root, onChange = () => {}) {
   function reach(on) { items.forEach(({ b, list }) => { b.inert = !on; list.inert = !on }) }
   function show(f, card) {
     from = card
-    const visual = f.bands ? html`<div class="bands">${f.bands.map(([n, s]) => html`<div><span>${t(n)}</span><i style="--s:${s / 9}"></i><b>${s.toFixed(1)}</b></div>`)}</div>` : picture(f)
+    const visual = f.bands ? html`<div class="bands">${f.bands.map(([n, s]) => html`<div><span>${t(n)}</span><i style="--s:${s / 9}"></i><b>${s.toFixed(1)}</b></div>`)}</div>` : f.shots ? html`<div class="shots">${f.shots.slice(0, 2).map(([src, name]) => html`<img src="${src}" alt="${t(name)}">`)}</div>` : picture(f)
     render(sheet, html`<div class="visual" style="background:${f.bg ?? '#e9e4dc'}">${visual}</div><div class="about"><h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p><p>${t(f.text)}</p>${f.points.length > 0 && html`<ul>${f.points.map(p => html`<li>${t(p)}</li>`)}</ul>`}${f.link && html`<a href="${f.link[1]}" target="_blank" rel="noopener noreferrer">${t(f.link[0])}</a>`}</div><button class="shut" aria-label="${t('Close file')}">&times;</button>`)
     sheet.setAttribute('aria-label', t(f.title)); sheet.hidden = false; reach(false); grow(false)
     const shut = sheet.querySelector('.shut'); shut.onclick = hide; shut.focus({ preventScroll: true })

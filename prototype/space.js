@@ -20,6 +20,11 @@ const section = s => html`<section class="${s.short ? 'short' : ''}"><h3>${s.tit
   ${i.points && html`<ul>${i.points.map(p => html`<li>${p}</li>`)}</ul>`}</div>`)}</section>`
 const cvPage = c => html`<header><div><h2>${c.name}</h2><p class="tag">${c.place}</p></div><p>${c.summary}</p></header>
   <div class="cols">${c.sections.map(section)}</div>`
+// several pictures: the logo covers them until the file is open, then one is large and the rest are picked from below it
+const SHOTS = { w: 600, h: 402 }
+const shotsView = f => html`<div class="stage">${f.shots.map(([src, name], i) => html`<img class="${i ? '' : 'on'}" src="${src}" alt="${t(name)}">`)}</div>
+  <div class="strip">${f.shots.map(([src, name], i) => html`<button data-shot="${i}" aria-pressed="${i === 0}" aria-label="${t(name)}"><img src="${src}" alt=""></button>`)}</div>
+  <span class="cover" style="background:${f.bg}"><img src="${f.logo}" alt=""></span>`
 const PROJECT = id => DATA.find(d => d.id === 'projects').files.find(f => f.id === id)
 const toolsPage = f => html`<h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p>
   <ul class="tools">${f.tools.map(([name, logo, used]) => html`<li>${used ? html`<button data-used="${used.join(' ')}" aria-pressed="false">${tool(name, logo)}</button>` : html`<div>${tool(name, logo)}</div>`}</li>`)}</ul>
@@ -49,7 +54,7 @@ export function mountSpace(root, crumbs) {
           ${d.files.slice(0, 3).map(f => html`<span class="peek" aria-hidden="true">${f.src ? html`<img src="${f.src}" alt="">` : f.tools ? f.tools.slice(0, 4).map(([, logo]) => html`<img class="mini" src="/logos/${logo}.svg" alt="">`) : t(f.title)}</span>`)}
           <span class="front"><small>${fileCount(d.files.length)}</small><b>${t(d.name)}</b></span></a>
         <ul class="files" aria-label="${t(d.name)}">${d.files.map(f => html`<li>
-          <article class="item ${f.src ? 'pic' : 'page'} ${f.logo ? 'logo' : ''}" tabindex="-1" aria-label="${t(f.title)}"><div class="body" tabindex="-1">${f.src ? html`<img src="${f.src}" alt="">` : f.tools ? toolsPage(f) : words(f)}</div><a class="hit" href="#${d.id}/${f.id}" aria-label="${t(f.title)}, ${t(f.tag)}"></a></article>
+          <article class="item ${f.src ? 'pic' : 'page'} ${f.shots ? 'shots' : f.logo ? 'logo' : ''}" tabindex="-1" aria-label="${t(f.title)}"><div class="body" tabindex="-1">${f.shots ? shotsView(f) : f.src ? html`<img src="${f.src}" alt="">` : f.tools ? toolsPage(f) : words(f)}</div><a class="hit" href="#${d.id}/${f.id}" aria-label="${t(f.title)}, ${t(f.tag)}"></a></article>
           <p class="cap" aria-hidden="true"><b>${t(f.title)}</b><span>${t(f.tag)}</span></p></li>`)}</ul>`)}
       <article class="item page cv" tabindex="-1" aria-label="${t('CV')}"><div class="body" tabindex="-1" aria-label="${t('CV')}" role="document">${cvPage(rtl() ? CV.ar : CV.en)}</div><a class="hit" href="#cv" aria-label="${t('Open my CV')}"></a></article>
       <aside class="about" tabindex="-1"></aside>
@@ -79,7 +84,7 @@ export function mountSpace(root, crumbs) {
     root.classList.toggle('narrow', !wide); root.classList.toggle('row', row)
     const files = folders.flatMap(f => f.files), width = f => Math.min(f.tools ? 700 : 560, W - edge * 2)
     for (const { data: f, item } of files) if (!f.src) { item.style.width = width(f) + 'px'; item.style.height = 'auto' }
-    for (const x of files) x.shape = !x.data.src ? { w: width(x.data), h: Math.min(Math.max(x.item.offsetHeight + 1, width(x.data) * (x.data.tools ? 0.68 : 0.8)), H - 24) } : x.data.logo ? { w: 480, h: 360 } : { w: 600, h: 600 * (x.img.naturalHeight / x.img.naturalWidth || 0.7) }
+    for (const x of files) x.shape = !x.data.src ? { w: width(x.data), h: Math.min(Math.max(x.item.offsetHeight + 1, width(x.data) * (x.data.tools ? 0.68 : 0.8)), H - 24) } : x.data.shots ? SHOTS : x.data.logo ? { w: 480, h: 360 } : { w: 600, h: 600 * (x.img.naturalHeight / x.img.naturalWidth || 0.7) }
     for (const { item, shape } of files) size(item, shape.w, shape.h)
     // the CV: on a computer, the page width at which all of it fits the window with the largest text. Phones read it by scrolling.
     if (!wide) sheet = { w: W - 24, h: H - 12, scale: 1 }
@@ -200,6 +205,12 @@ export function mountSpace(root, crumbs) {
       : before.cv && !now.folder ? cv.lastElementChild : before.file && now.folder === before.folder ? find(before.file).hit : before.folder && !now.folder ? folders.find(x => x.data === before.folder).tab : null
     target?.focus({ preventScroll: true })
     const closed = before.cv ? cv : before.file && find(before.file).item; if (closed && !closed.classList.contains('open')) closed.firstElementChild.scrollTop = 0
+  })
+  root.addEventListener('click', e => { // a small picture becomes the large one
+    const picked = e.target.closest('[data-shot]'); if (!picked) return
+    const body = picked.closest('.body')
+    for (const b of body.querySelectorAll('[data-shot]')) b.setAttribute('aria-pressed', b === picked)
+    body.querySelectorAll('.stage img').forEach((img, i) => img.classList.toggle('on', i === +picked.dataset.shot))
   })
   root.addEventListener('click', e => { // a tool shows the projects that used it
     const picked = e.target.closest('[data-used]'); if (!picked) return
