@@ -6,7 +6,7 @@ import { TOOLKIT } from './toolkit.js'
 import { CV } from './cv.js'
 import { cvPage, cvFile } from './cv-view.js'
 import { TIMELINE } from './timeline.js'
-import { messengerBag, LANDS } from './bag.js'
+import { messengerBag, LANDS, PULLED } from './bag.js'
 import { toPlace, toFolder } from './spill.js'
 import { draggable } from './drag.js'
 import { t, rtl, onLanguage, fileCount } from './i18n.js'
@@ -229,7 +229,7 @@ export function mountSpace(root, crumbs) {
   }
   function settle() { root.classList.add('jump'); measure(); layout(); void root.offsetWidth; root.classList.remove('jump') } // place everything without animating
 
-  // The opening: a bag stands on the empty page until it is pressed or scrolled, then tips over, and everything in it spills out and slides to its place.
+  // The opening: a bag stands on the empty page until it is pressed or scrolled, then tips over. Everything in it falls out onto the ground, and is lifted to its place as the bag is pulled away.
   // It plays over the finished layout, so stopping it at any moment leaves the page exactly as it should be.
   const SEEN = 'bag-seen'
   const seen = () => { try { return sessionStorage.getItem(SEEN) } catch { return false } } // storage can be blocked
@@ -251,7 +251,7 @@ export function mountSpace(root, crumbs) {
     try { sessionStorage.setItem(SEEN, '1') } catch { /* it will play again next time, nothing else depends on it */ }
     const { W, H, wide, edge } = frame(), { s, fw, fh, places } = rest
     bag.fall()
-    const hole = bag.mouth(), from = { x: hole.x, y: hole.y - root.offsetTop }, side = x => rtl() ? W - x : x, way = rtl() ? -1 : 1
+    const lies = bag.lies(), { mouth } = lies, floor = lies.top - root.offsetTop, lip = mouth.y - root.offsetTop, side = x => rtl() ? W - x : x, way = rtl() ? -1 : 1
     const middle = ({ x, y, w, scale = 1, turn = 0 }, h) => { // where the middle of something is once it lies in its place
       const a = way * turn * Math.PI / 180, left = rtl() ? W - x - w * scale : x, dx = w * scale / 2, dy = h * scale / 2
       return { x: left + dx * Math.cos(a) - dy * Math.sin(a), y: y + dx * Math.sin(a) + dy * Math.cos(a), scale, turn: way * turn }
@@ -259,14 +259,21 @@ export function mountSpace(root, crumbs) {
     // each is let go as it lands, so the graphics card never has to redraw all of them in the same moment
     const land = (el, a, earlier) => { a.finished.then(() => { a.cancel(); earlier?.cancel(); el.classList.remove('thrown', 'filed') }, () => {}); return a }
     const thrown = el => { el.classList.add('thrown'); return el }, n = folders.length, work = samples()
-    // where things come to lie: spread around the opening like a fan, and never on top of the headline
+    // nothing in the bag is larger than what fits through its opening and behind its front
+    const fits = (scale, w, h) => Math.min(scale, mouth.wide * 0.74 / w, (lies.bottom - mouth.y) * 0.92 / h)
+    // where things come to lie: on the ground around the opening like a fan, never on the bag and never on top of the headline
     const title = intro.firstElementChild, under = intro.offsetTop + title.offsetHeight + 12, titleEnd = edge + title.offsetWidth * (wide ? 0.62 : 1)
     const lying = (angle, reach, w, h, scale, turn) => {
       const tw = w * scale / 2, th = h * scale / 2, x = W / 2 + (W / 2 - edge - tw) * reach * Math.cos(angle)
-      const high = x - tw < titleEnd ? under + th : 12 + th, low = Math.max(high, Math.min(H - 16 - th, from.y + (wide ? th * 0.7 : th * 0.2)))
+      const high = x - tw < titleEnd ? under + th : 12 + th, clear = x - tw > lies.right + 24 || x + tw < lies.left - 90 // beside the bag, and past its strap
+      const low = Math.max(high, Math.min(H - 16 - th, floor - 8 + (clear ? th * 0.7 : -th)))
       return { x: side(x), y: mix(low, high, Math.sin(angle) * reach), scale, turn: way * turn }
     }
-    const out = ({ x }) => ({ x: from.x + Math.max(-1, Math.min(1, (x - from.x) / (W / 2))) * hole.half * 0.4, y: from.y }) // the opening is wide: each leaves on its own side
+    // it starts out of sight behind the bag's front, each on its own side of the opening, and comes up clear of the bag before it turns away
+    const out = ({ x, y, scale }, w, h) => {
+      const tall = h * scale, room = (mouth.wide * 0.86 - w * scale) / 2
+      return { from: { x: mouth.x + Math.max(-1, Math.min(1, (x - mouth.x) / (W / 2))) * room, y: lip + tall / 2 + 4 }, over: Math.min(y, lip - tall * 1.7) }
+    }
     const angleOf = (i, count) => Math.PI * (0.98 - 0.96 * i / (count - 1))
 
     // a paper on its way into a folder passes in front of the rows above it and behind its own folder
@@ -275,24 +282,24 @@ export function mountSpace(root, crumbs) {
     for (const el of [...work.map(f => f.item), cv]) el.style.zIndex = 30
 
     // the folders are heavy and slide the farthest; the ones that end up far away leave first
-    const spots = folders.map((_, i) => lying(angleOf(i, n), i % 2 ? 0.86 : 1, FOLDER.w, FOLDER.h, Math.min(s, 1) * 0.92, [-15, 9, -5, 13, 16][i % 5]))
-    const order = spots.map((p, i) => [Math.abs(p.x - from.x), i]).sort((a, b) => b[0] - a[0]).map(([, i]) => i)
+    const spots = folders.map((_, i) => lying(angleOf(i, n), i % 2 ? 0.86 : 1, FOLDER.w, FOLDER.h, fits(Math.min(s, 1) * 0.92, FOLDER.w, FOLDER.h), [-15, 9, -5, 13, 16][i % 5]))
+    const order = spots.map((p, i) => [Math.abs(p.x - mouth.x), i]).sort((a, b) => b[0] - a[0]).map(([, i]) => i)
     folders.forEach(({ tab }, i) => {
-      const place = order.indexOf(i), away = Math.sign(spots[i].x - from.x) || 1
-      playing.push(land(tab, toPlace(thrown(tab), [FOLDER.w, FOLDER.h], { start: LANDS + place * 55, from: out(spots[i]), spot: spots[i], home: middle(places[i], FOLDER.h), back: LANDS + 1000 + i * 45, spin: away * -(70 + place * 15), weight: 190 })))
+      const place = order.indexOf(i), away = Math.sign(spots[i].x - mouth.x) || 1
+      playing.push(land(tab, toPlace(thrown(tab), [FOLDER.w, FOLDER.h], { start: LANDS + place * 55, ...out(spots[i], FOLDER.w, FOLDER.h), spot: spots[i], home: middle(places[i], FOLDER.h), back: PULLED + 160 + i * 45, spin: away * 60, weight: 230 })))
     })
     // the papers scatter between them, then drop into their folders
     const h = Math.min(H * (wide ? 0.23 : 0.17), 200)
     work.forEach(({ item, shape, home }, k) => {
       const angle = angleOf(k + 0.5, work.length + 1), place = middle(places[home], FOLDER.h), away = way * Math.cos(angle)
-      const spot = lying(angle, [0.8, 0.55, 0.92][k % 3], shape.w, shape.h, Math.min(h / shape.h, h * 1.45 / shape.w), away * -8 + (k % 2 ? 7 : -6))
+      const spot = lying(angle, [0.8, 0.55, 0.92][k % 3], shape.w, shape.h, fits(Math.min(h / shape.h, h * 1.45 / shape.w), shape.w, shape.h), away * -8 + (k % 2 ? 7 : -6))
       const free = row(places[home]) ? Infinity : Math.max(40, place.y - fh / 2 - under) // the headline stays readable
-      const small = Math.min(fw * 0.62 / shape.w, fh * 0.6 / shape.h, free / shape.h), above = place.y - fh / 2 - shape.h * small / 2 + 6
-      const { swoop, drop } = toFolder(thrown(item), [shape.w, shape.h], { start: LANDS + 90 + k * 40, from: out(spot), spot, over: { x: place.x, y: above, scale: small }, into: { x: place.x, y: place.y, scale: small }, back: LANDS + 1100 + k * 45, spin: away * -90 || 60, weight: 230 }, () => { item.classList.replace('thrown', 'filed'); item.style.zIndex = depth(places[home]) - 1 })
+      const small = Math.min(fw * 0.62 / shape.w, fh * 0.6 / shape.h, free / shape.h), high = place.y - fh / 2 - shape.h * small / 2 + 6
+      const { swoop, drop } = toFolder(thrown(item), [shape.w, shape.h], { start: LANDS + 70 + k * 45, ...out(spot, shape.w, shape.h), spot, above: { x: place.x, y: high, scale: small }, into: { x: place.x, y: place.y, scale: small }, back: PULLED + 240 + k * 45, spin: away * 70 || 50, weight: 250 }, () => { item.classList.replace('thrown', 'filed'); item.style.zIndex = depth(places[home]) - 1 })
       playing.push(swoop, { finished: drop.then(a => { playing.push(a); land(item, a, swoop); return a.finished }), cancel() {} })
     })
-    const sheet = [paper.w, cv.offsetHeight], cvSpot = lying(Math.PI * 0.3, 0.6, ...sheet, rest.cs * (wide ? 0.6 : 0.8), -8)
-    playing.push(land(cv, toPlace(thrown(cv), sheet, { start: LANDS + 200, from: out(cvSpot), spot: cvSpot, home: middle(rest.cv, sheet[1]), back: LANDS + 1050, spin: way * 60, weight: 250 })))
+    const sheet = [paper.w, cv.offsetHeight], cvSpot = lying(Math.PI * 0.3, 0.6, ...sheet, fits(rest.cs * (wide ? 0.6 : 0.8), ...sheet), -8)
+    playing.push(land(cv, toPlace(thrown(cv), sheet, { start: LANDS + 250, ...out(cvSpot, ...sheet), spot: cvSpot, home: middle(rest.cv, sheet[1]), back: PULLED + 200, spin: way * 50, weight: 260 })))
     root.classList.replace('waiting', 'unpacking')
     // the last to arrive ends the opening; rejected only when it was stopped early
     Promise.all(playing.map(a => a.finished)).then(skip, () => {})

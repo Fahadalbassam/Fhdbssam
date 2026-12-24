@@ -70,7 +70,7 @@ Everything is in the `portfolio` folder:
 | `content.js`, `cv.js`, `toolkit.js` | The words on both sites |
 | `ar.js` | The Arabic |
 | `portfolio.html`, `space.js` | The portfolio |
-| `bag.js`, `spill.js` | The bag it opens with, and how everything spills out of it |
+| `bag.js`, `bag-front.js`, `spill.js` | The bag it opens with, and how everything spills out of it |
 | `drag.js` | Dragging things around |
 | `pictures.js` | Makes small, fast-loading versions of the pictures for both sites |
 | `opening.js` | What the room shows while it loads, or if a phone cannot open it |
