@@ -20,21 +20,29 @@ I started with the room. The first version was just grey boxes, to see if moving
 
 ### The portfolio
 
+![The front page of my portfolio](images/portfolio-english.jpg)
+
 I wanted it white and simple, but not boring. My projects, certificates and CV sit in folders on one page. When you open one, everything else moves out of the way.
 
 It opens with a black messenger bag with my name on the keychain. Click it or scroll down and it falls on its back, everything spills out, and the folders arrange themselves to fit your window. You can drag things around too. I made the bag in Blender.
 
+![The bag lying open with my folders spilling out](images/bag-opening.jpg)
+
 There's a timeline of my certificates, competitions and projects, and the CV can be downloaded as a PDF. In Arabic the whole layout flips.
 
-![The portfolio's front page in Arabic](images/portfolio-arabic.jpg)
+![The same page in Arabic](images/portfolio-arabic.jpg)
 
 ### The room
+
+![My childhood room in 3D](images/room.jpg)
 
 The room is built in code with Three.js, from the bed to the old TV. The light comes from things you can see: the chandelier, the window, the desk lamp and the screens.
 
 You can use what's in it, too. The PC opens my folders, the TV shows my hackathon projects and JNBK, and you can pick up the medals and play the records.
 
 3D can be heavy, so it only redraws when something moves, and it lowers the quality a little if your device is struggling.
+
+In these pictures I left my certificates, medals and badges blank.
 
 ### Built with
 
@@ -59,7 +67,9 @@ npm run dev
 
 Then open `localhost:5188` for the room, or `localhost:5188/portfolio.html` for the portfolio.
 
-My photos, certificates and screenshots aren't in this repo, so you'll see gaps where they should be. `build:portfolio` and `build:room` won't work without them.
+My photos, certificates and screenshots aren't in this repo, so plain grey pictures stand in for them.
+
+`npm run build:portfolio` and `npm run build:room` build each site on its own. The portfolio one also prints my CV to PDF, so it needs Chrome or Edge.
 
 ## Where things are
 
@@ -86,3 +96,5 @@ This is v1. When I make a new one, the old one stays online.
 ## Credits
 
 The wood, wall and fabric textures are from Poly Haven (CC0). The font is Readex Pro. Logos and brand names belong to their owners.
+
+All rights reserved. The code is here to read, not to reuse.
