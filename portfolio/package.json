@@ -5,14 +5,13 @@
   "scripts": {
     "dev": "vite --port 5188 --strictPort",
     "build": "vite build",
-    "build:portfolio": "vite build --config vite.portfolio.js",
+    "build:portfolio": "node print-cv.js && vite build --config vite.portfolio.js",
     "build:room": "vite build --config vite.room.js",
-    "preview": "vite preview --port 5189 --strictPort"
+    "preview": "vite preview --port 5189 --strictPort",
+    "build:cv": "node print-cv.js"
   },
   "dependencies": {
     "@fontsource-variable/readex-pro": "^5.3.1",
-    "@fontsource/aref-ruqaa": "^5.3.1",
-    "@fontsource/great-vibes": "^5.3.1",
     "gsap": "^3.15.1",
     "three": "^0.188.0"
   },

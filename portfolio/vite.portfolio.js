@@ -3,7 +3,7 @@
 import { cpSync, readFileSync, renameSync, writeFileSync, mkdirSync } from 'node:fs'
 import { loadEnv } from 'vite'
 const OUT = 'dist-portfolio'
-const LICENCES = { 'Readex Pro': '@fontsource-variable/readex-pro', 'Aref Ruqaa': '@fontsource/aref-ruqaa', 'Great Vibes': '@fontsource/great-vibes' }
+const LICENCES = { 'Readex Pro': '@fontsource-variable/readex-pro' }
 export default ({ mode }) => {
   const { VITE_SITE = '' } = loadEnv(mode, '.', 'VITE_')
   const site = {
@@ -11,7 +11,7 @@ export default ({ mode }) => {
     transformIndexHtml: page => page.replaceAll('%VITE_SITE%', VITE_SITE),
     closeBundle() {
       renameSync(`${OUT}/portfolio.html`, `${OUT}/index.html`)
-      cpSync('site', OUT, { recursive: true }); cpSync('public/_headers', `${OUT}/_headers`); for (const all of ['logos', 'pictures']) cpSync(`public/${all}`, `${OUT}/${all}`, { recursive: true })
+      cpSync('site', OUT, { recursive: true }); cpSync('public/_headers', `${OUT}/_headers`); for (const all of ['logos', 'pictures', 'cv']) cpSync(`public/${all}`, `${OUT}/${all}`, { recursive: true })
       const pictures = new Set(); mkdirSync(`${OUT}/art/files`, { recursive: true })
       const source = readFileSync('content.js', 'utf8')
       for (const [, name] of source.matchAll(/\bimg: '([\w-]+)'/g)) pictures.add(`art/files/${name}.jpg`)

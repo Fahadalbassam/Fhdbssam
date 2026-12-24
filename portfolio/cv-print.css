@@ -1,0 +1,6 @@
+/* The sheet print-cv.js turns into a PDF. */
+@import '@fontsource-variable/readex-pro/index.css';
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; margin: 0 }
+body { font-family: 'Readex Pro Variable', sans-serif }
+a { color: inherit }

@@ -1,6 +1,6 @@
-// Two koi. Colours are data for pond-ascii.js: tone(brightness at night, vermilion, darkness on paper).
+// Two koi. Colours are data for pond-ascii.js: tone(unused, vermilion, darkness on paper).
 const { sin, cos, PI, min, max, hypot, atan2 } = Math
-export const tone = (night, red, day, alpha = 1) => `rgba(${night * 255}, ${red * 255}, ${day * 255}, ${alpha})`
+const tone = (night, red, day, alpha = 1) => `rgba(${night * 255}, ${red * 255}, ${day * 255}, ${alpha})`
 const GIRTH = [[0, .1], [.02, .4], [.06, .62], [.13, .82], [.22, .97], [.32, 1], [.45, .92], [.6, .68], [.74, .4], [.84, .25]]
 const girth = s => { const i = max(1, GIRTH.findIndex(([at]) => at >= s)), [a, u] = GIRTH[i - 1], [b, v] = GIRTH[i]; return u + (v - u) * min(1, (s - a) / (b - a)) }
 const LOOK = {
@@ -74,16 +74,4 @@ export function koi(pen, { trail, length, time, kind }) {
   pen.strokeStyle = look.rim; pen.lineWidth = length * .006; for (const j of [-1, 1]) { const p = side(.01, j * half * .3), g = back(.01) + PI + j * .7; pen.beginPath(); pen.moveTo(...p); pen.lineTo(p[0] + cos(g) * length * .035, p[1] + sin(g) * length * .035); pen.stroke() } // whiskers
   pen.restore()
   return { head: side(.1, 0), tail: side(.95, 0) }
-}
-export function leaf(pen, x, y, r, turn) { // a lily pad, seen from above
-  pen.beginPath(); pen.moveTo(x, y); pen.arc(x, y, r, turn + .22, turn + 2 * PI - .22); pen.closePath()
-  pen.fillStyle = tone(.13, 0, 0); pen.fill(); pen.strokeStyle = tone(.4, 0, 0); pen.lineWidth = max(1.5, r * .05); pen.stroke()
-  pen.strokeStyle = tone(.24, 0, 0); for (let i = 1; i < 9; i++) { const g = turn + .22 + i * (2 * PI - .44) / 9; pen.beginPath(); pen.moveTo(x, y); pen.lineTo(x + cos(g) * r * .86, y + sin(g) * r * .86); pen.stroke() }
-}
-export function lotus(pen, x, y, r, turn) {
-  for (const [n, out, wide, light] of [[7, 1, .3, .42], [6, .68, .26, .75], [4, .38, .2, 1]]) for (let i = 0; i < n; i++) {
-    pen.save(); pen.translate(x, y); pen.rotate(turn + i / n * 2 * PI + out); pen.beginPath(); pen.moveTo(0, 0); pen.quadraticCurveTo(r * out * .5, -r * wide * 1.5, r * out, 0); pen.quadraticCurveTo(r * out * .5, r * wide * 1.5, 0, 0)
-    pen.fillStyle = tone(light, 0, 0); pen.fill(); pen.strokeStyle = tone(.15, 0, 0); pen.lineWidth = r * .07; pen.stroke(); pen.restore()
-  }
-  pen.beginPath(); pen.arc(x, y, r * .13, 0, 7); pen.fillStyle = tone(.95, 1, 0); pen.fill()
 }

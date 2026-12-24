@@ -22,13 +22,13 @@ I started with the room. The first version was just grey boxes, to see if moving
 
 I wanted it white and simple, but not boring. My projects, certificates and CV sit in folders on one page. When you open one, everything else moves out of the way.
 
-The opening is a koi pond, inspired by Aang's scene with the Ocean Spirit in *Avatar: The Last Airbender*. I wanted to mimic his drop into the water. It's drawn with nothing but text characters. The ripples come from a small water simulation, so they bend my name when they pass through it. Then a drop falls, the fish swim off, and the moonlight turns into the white page. Click the small pond to go back.
+It opens with a side bag with my name on the tag. Press it, or wait a moment, and it tips over and everything falls out and slides into place.
 
-In Arabic the whole layout flips, and my name gets its own calligraphy.
+The two koi next to my CV are drawn with nothing but text characters, on a small water simulation. Move over the water and it ripples. They're inspired by the koi in *Avatar: The Last Airbender*.
 
-| The opening | The page after it |
-|---|---|
-| ![The koi pond with فهد written in the water](images/pond-arabic.jpg) | ![The portfolio's front page in Arabic](images/portfolio-arabic.jpg) |
+There's a timeline of my certificates, competitions and projects, and the CV can be downloaded as a PDF. In Arabic the whole layout flips.
+
+![The portfolio's front page in Arabic](images/portfolio-arabic.jpg)
 
 ### The room
 
@@ -47,7 +47,7 @@ JavaScript, HTML, CSS, Three.js, GSAP, WebGL and Vite. Hosted on Cloudflare Page
 - **Eden and SpaceFS**, for how folders open and everything moves around them
 - **Anas's personal site**, for keeping it simple and keeping the old versions online
 - **Halil Çolak's ASCII animations**, for drawing with text
-- **Avatar: The Last Airbender**, for the koi pond and the drop
+- **Avatar: The Last Airbender**, for the koi pond
 - **The room I grew up in**
 
 ## Run it yourself
@@ -73,6 +73,9 @@ Everything is in the `portfolio` folder:
 | `content.js`, `cv.js`, `toolkit.js` | The words on both sites |
 | `ar.js` | The Arabic |
 | `portfolio.html`, `space.js` | The portfolio |
+| `bag.js` | The bag it opens with |
+| `timeline.js` | The timeline: add a line at the top for anything new |
+| `cv-view.js`, `print-cv.js` | The CV page, and the PDF made from it |
 | `pond.js`, `pond-ascii.js`, `koi.js` | The koi pond |
 | `index.html`, `main.js`, `post.js` | The room |
 | `screens.js`, `folders.js` | The room's TV and PC |
@@ -83,4 +86,4 @@ This is v1. When I make a new one, the old one stays online.
 
 ## Credits
 
-The wood, wall and fabric textures are from Poly Haven (CC0). The fonts are Readex Pro, Aref Ruqaa and Great Vibes. Logos and brand names belong to their owners.
+The wood, wall and fabric textures are from Poly Haven (CC0). The font is Readex Pro. Logos and brand names belong to their owners.
