@@ -1,7 +1,9 @@
 * { box-sizing: border-box; margin: 0 }
 html, body { height: 100%; overflow: hidden; background: #17130f; color: #f6ecdc; font: 15px/1.45 "Segoe UI", system-ui, sans-serif }
 canvas#room { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none }
-#loading { position: fixed; inset: 0; display: grid; place-content: center; pointer-events: none } #loading[hidden] { display: none }
+#loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; pointer-events: none } #loading[hidden] { display: none }
+#loading progress { appearance: none; width: 160px; height: 3px; border: 0; border-radius: 2px; background: #ffffff24; overflow: hidden } #loading progress::-webkit-progress-bar { background: none } #loading progress::-webkit-progress-value { background: #f6ecdc; transition: width .3s } #loading progress::-moz-progress-bar { background: #f6ecdc }
+#loading div { display: flex; gap: 10px; pointer-events: auto } #loading :is(button, a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #f6ecdc; color: #241c15; font-weight: 600; text-decoration: none }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer }
 :focus-visible { outline: 2px solid #ffc46b; outline-offset: 2px }
 .glass {

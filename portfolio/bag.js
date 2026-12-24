@@ -1,50 +1,73 @@
-// The opening: a side bag with a name tag. Pressed, or left alone for a moment, it tips over and space.js spills everything out of it.
+// The opening: a messenger bag with my name on its keychain, standing still. A click or a scroll down tips it onto its back, and space.js spills everything out of it.
+// It was modelled and rendered in Blender, so here it is only pictures drawn one after another.
 import './bag.css'
-import { t, rtl } from './i18n.js'
-import { html, render } from './html.js'
+import { t } from './i18n.js'
 
-const WAIT = 2200 // how long it stands before it falls by itself
-export const LANDS = 560 // from the push until it hits the floor
+// 60 pictures a second while it falls and opens, 30 while it barely moves at either end
+const TIMES = Array.from({ length: 121 }, (_, i) => i).filter(i => (i >= 40 && i <= 114) || i % 2 === 0).map(i => i * 1000 / 60)
+const FALL = TIMES.length, W = 960, H = 816 // how many pictures, and the size they were made at
+const MOUTH = [.57, .39, .23] // where things come out once it lies open, and half its width, as shares of the picture
+export const LANDS = 1520 // from the push until it lies on its back with the flap far enough open
 
-export function sideBag(onPush) {
-  const el = document.createElement('button'); el.type = 'button'; el.id = 'bag'; el.onclick = onPush
-  let playing = [], wobble = null
-  const label = () => {
-    el.setAttribute('aria-label', t('Open the bag'))
-    render(el, html`<svg viewBox="0 0 260 300" aria-hidden="true">
-      <path class="strap" d="M30 128C-22 -84 282 -84 230 128"/>
-      <rect class="inside" x="26" y="92" width="208" height="60" rx="20"/>
-      <rect class="body" x="20" y="108" width="220" height="180" rx="26"/>
-      <path class="seam" d="M34 262H226"/>
-      <path class="flap" d="M20 130Q20 104 46 104H214Q240 104 240 130V186Q240 214 212 214H48Q20 214 20 186Z"/>
-      <path class="clip" d="M62 190h20v44a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7zM178 190h20v44a7 7 0 0 1-7 7h-6a7 7 0 0 1-7-7z"/></svg>
-      <span class="nametag">${t('Fahad Al-Bassam')}</span>`)
+const file = async (src, priority = 'high') => { const r = await fetch(src, { priority }); if (!r.ok) throw new Error(`${src}: ${r.status}`); return r.blob() }
+const AHEAD = 12 // opened pictures are large, so only the next few are kept open; the browser opens them off to the side, never in the way of the motion
+
+export function messengerBag(onPush) {
+  const el = document.createElement('button'), canvas = document.createElement('canvas'), pen = canvas.getContext('2d')
+  el.type = 'button'; el.id = 'bag'; el.append(canvas); document.body.append(el)
+  const size = canvas.clientWidth * devicePixelRatio > 640 ? 'large' : 'small', k = size === 'small' ? .5625 : 1 // no sharper than the screen can show
+  canvas.width = W * k; canvas.height = H * k; pen.imageSmoothingQuality = 'high'
+  // the bag stands there at full sharpness; while it moves nobody can tell, so the fall is always the light set
+  let type = 'avif' // half the size of webp, but iPhones before iOS 16 cannot open it
+  const picture = (i, priority) => file(`/bag/${i ? 'small' : size}/f${String(i).padStart(3, '0')}.${type}`, priority)
+  const done = new AbortController(), { signal } = done
+  let playing = [], frame = 0, pushed = false
+  const label = () => el.setAttribute('aria-label', t('Open the bag'))
+  label()
+  const move = (frames, options) => { const a = el.animate(frames, { fill: 'both', ...options }); playing.push(a); return a }
+  const everyFrame = draw => { cancelAnimationFrame(frame); let start; const step = now => { start ??= now; if (draw(now - start) !== false) frame = requestAnimationFrame(step) }; frame = requestAnimationFrame(step) }
+
+  const blobs = [], keep = priority => i => picture(i, priority).then(b => { blobs[i] = b })
+  const all = Array.from({ length: FALL }, (_, i) => i), early = all.filter(i => i % 2 === 0 || i === FALL - 1), late = all.filter(i => !early.includes(i))
+  const standing = () => keep()(0).then(() => createImageBitmap(blobs[0]))
+  const first = standing().catch(() => { type = 'webp'; return standing() })
+  // every other picture is enough to fall with, so a slow connection never waits for all of them; the ones between arrive after and are used if they made it
+  const enough = first.then(() => Promise.all(early.slice(1).map(keep())))
+  const loaded = enough.then(() => Promise.allSettled(late.map(keep('low'))))
+  loaded.catch(() => {}) // handled where it is used
+  // the pictures of the fall are opened a few at a time, and the first few already while it stands, so nothing has to start in a hurry
+  const open = new Map(), asked = new Set(); let shown = -1
+  const prepare = upTo => { for (let i = shown + 1; i <= Math.min(upTo, FALL - 1); i++) if (blobs[i] && !asked.has(i)) { asked.add(i); createImageBitmap(blobs[i]).then(b => { if (i > shown && !signal.aborted) open.set(i, b); else b.close() }, () => {}) } }
+  enough.then(() => prepare(AHEAD), () => {})
+  const push = () => { if (pushed) return; pushed = true; el.classList.add('pushed'); canvas.animate([{ transform: 'none' }, { transform: 'scale(1.02, .96)', easing: 'ease-out' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' }); onPush() } // it gives under the finger at once, also while it is still loading
+  function listen() {
+    el.addEventListener('click', push, { signal })
+    addEventListener('wheel', e => { if (e.deltaY > 0) push() }, { signal, passive: true })
+    addEventListener('keydown', e => { if (['ArrowDown', 'PageDown', 'End'].includes(e.key)) push() }, { signal })
+    let from = null
+    addEventListener('touchstart', e => { from = e.touches[0].clientY }, { signal, passive: true })
+    addEventListener('touchmove', e => { if (from !== null && from - e.touches[0].clientY > 24) push() }, { signal, passive: true })
   }
-  label(); document.body.append(el)
-  const move = (target, frames, options) => { const a = target.animate(frames, { fill: 'both', ...options }); playing.push(a); return a }
   return {
-    label,
-    stand() { // resolves once it has waited long enough
-      move(el, [{ transform: 'translateY(-24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' })
-      wobble = el.animate([{ rotate: '0deg' }, { rotate: '0deg', offset: .55 }, { rotate: '-1.6deg', offset: .68 }, { rotate: '1.4deg', offset: .8 }, { rotate: '-.7deg', offset: .91 }, { rotate: '0deg' }], { duration: WAIT }) // a little wobble says it can be pushed
-      return wobble.finished
+    label, enough, loaded,
+    async stand() { // appears once its first picture is there
+      const img = await first; if (signal.aborted) return
+      pen.drawImage(img, 0, 0); listen()
+      move([{ transform: 'translateY(-24px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' })
     },
-    mouth() { // where things come out while it lies on its side, in the window
-      const w = el.offsetWidth, h = el.offsetHeight, way = rtl() ? -1 : 1
-      return { x: innerWidth / 2 + way * (w / 2 - h * .5 + h * .62), y: el.offsetTop + h - w * .5 }
-    },
+    mouth() { const r = canvas.getBoundingClientRect(); return { x: r.left + r.width * MOUTH[0], y: r.top + r.height * MOUTH[1], half: r.width * MOUTH[2] } },
     fall() {
-      const way = rtl() ? -1 : 1, h = el.offsetHeight, lie = (turn, slide) => ({ transform: `translateX(${-way * slide * h}px) rotate(${way * turn}deg)` })
-      el.disabled = true; wobble?.cancel()
-      move(el, [
-        { ...lie(0, 0), easing: 'ease-out' }, { ...lie(-7, 0), offset: .08, easing: 'cubic-bezier(.6,0,1,.7)' },
-        { ...lie(90, .5), offset: .28, easing: 'ease-out' }, { ...lie(83, .51), offset: .35, easing: 'ease-in' }, { ...lie(90, .52), offset: .42 },
-        { ...lie(90, .52), offset: .8, easing: 'cubic-bezier(.5,0,.8,.4)' }, { transform: `translate(${-way * .52 * h}px, ${h}px) rotate(${way * 90}deg)` },
-      ], { duration: LANDS / .28 })
-      const at = { delay: LANDS * .8, duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' }
-      move(el.querySelector('.flap'), [{ transform: 'none' }, { transform: 'scaleY(-.62)' }], at)
-      for (const part of el.querySelectorAll('.clip, .nametag')) move(part, [{ opacity: 1 }, { opacity: part.matches('.clip') ? 0 : 1 }], { ...at, duration: 120 })
+      el.disabled = true
+      everyFrame(ms => {
+        let due = Math.max(shown, 0); while (due < FALL - 1 && TIMES[due + 1] <= ms) due++
+        let i = due; while (i > shown && !open.has(i)) i-- // the newest picture that is ready
+        if (i > shown) { pen.clearRect(0, 0, canvas.width, canvas.height); pen.drawImage(open.get(i), 0, 0, canvas.width, canvas.height); shown = i; for (const [n, b] of open) if (n <= i) { b.close(); open.delete(n) } }
+        prepare(due + AHEAD); return shown < FALL - 1
+      })
+      // once it is empty it is pulled down off the page, and what fell out stays behind
+      const gone = innerHeight - canvas.getBoundingClientRect().top + 40
+      move([{ transform: 'none', easing: 'cubic-bezier(.3,0,.5,1)' }, { transform: 'translateY(-7px)', offset: .16, easing: 'cubic-bezier(.55,0,.75,.6)' }, { transform: `translateY(${gone}px)` }], { delay: LANDS + 520, duration: 760, fill: 'forwards' })
     },
-    remove() { wobble?.cancel(); for (const a of playing) a.cancel(); playing = []; el.remove() },
+    remove() { done.abort(); cancelAnimationFrame(frame); for (const a of playing) a.cancel(); playing = []; el.remove() },
   }
 }

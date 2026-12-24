@@ -7,7 +7,7 @@ export default {
   'Powerlifting medals and hackathon badges. Pick one to see it up close.': 'ميداليات القوة البدنية وبطاقات الهاكاثونات. اختر واحدة لتراها عن قرب.',
   'Six records I keep coming back to. Pick one to play it.': 'ست أسطوانات أرجع لها دائمًا. اختر واحدة لتشغيلها.',
   'Drag the disc to spin it.': 'اسحب القرص لتدويره.', 'Drag to spin': 'اسحب للتدوير', 'All medals': 'كل الميداليات', 'Previous medal': 'الميدالية السابقة', 'Next medal': 'الميدالية التالية', 'Open in Spotify': 'افتح في سبوتيفاي', 'Put it back': 'أعدها مكانها',
-  'Put it back and turn on the TV': 'أعد القرص وشغّل التلفزيون', 'Open the PS2': 'افتح البلايستيشن', 'Opening the room…': 'نفتح الغرفة…', 'Tilt to look': 'أمِل الجوال للنظر', 'Stop': 'إيقاف', 'Stop the music': 'إيقاف الموسيقى', 'Music': 'الموسيقى',
+  'Put it back and turn on the TV': 'أعد القرص وشغّل التلفزيون', 'Open the PS2': 'افتح البلايستيشن', 'Opening the room…': 'نفتح الغرفة…', 'Your browser could not show the room.': 'لم يتمكن متصفحك من عرض الغرفة.', 'Try again': 'حاول مرة أخرى', 'Tilt to look': 'أمِل الجوال للنظر', 'Stop': 'إيقاف', 'Stop the music': 'إيقاف الموسيقى', 'Music': 'الموسيقى',
   'Close project': 'أغلق المشروع', 'Close': 'إغلاق', 'Close folder': 'أغلق المجلد', 'Close file': 'أغلق الملف',
   'My part:': 'دوري:', 'Next project': 'المشروع التالي', 'Open portfolio': 'افتح الموقع', 'Visit my room': 'زر غرفتي', 'Pick a case to play it': 'اختر علبة لتشغيلها', 'Details': 'التفاصيل', 'PC screen': 'شاشة الكمبيوتر', 'Places in the room': 'أماكن الغرفة',
   "3D model of Fahad's childhood room. Use the buttons below to move around it.": 'مجسم ثلاثي الأبعاد لغرفة طفولة فهد. استخدم الأزرار بالأسفل للتنقل.',

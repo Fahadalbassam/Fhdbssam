@@ -2,6 +2,8 @@ node_modules
 # photos of real badges, medals and logos: local only until chosen for the real site
 public/disc.jpg
 public/art
+public/web
+public/web-room
 dist
 dist-portfolio
 dist-room

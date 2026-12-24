@@ -1,4 +1,0 @@
-/* The small koi pond. */
-#pool { position: fixed; z-index: 1; transition: opacity .28s }
-#pool canvas { display: block }
-#space:is(.opened, .waiting, .unpacking) ~ #pool { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s }

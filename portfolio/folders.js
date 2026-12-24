@@ -1,11 +1,12 @@
-// The folder desktop, shared by the PC screen in the room and by portfolio.html.
+// The folder desktop on the PC screen in the room.
 // It is all one space: a folder's files spread out above it, and a file grows into view from where it sits.
 import { FOLDERS } from './content.js'
 import { t, rtl, onLanguage, fileCount } from './i18n.js'
 import { html, render } from './html.js'
+import { small, large } from './picture-paths.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-const picture = f => f.img ? html`<img src="/art/files/${f.img}.jpg" alt="">` : f.pic ? html`<img src="${f.pic}" alt="">` : f.logo ? html`<img class="logo" src="${f.logo}" alt="">` : f.mark
+const picture = (f, size = small) => f.img ? html`<img src="${size(`/art/files/${f.img}.jpg`)}" alt="">` : f.pic ? html`<img src="${size(f.pic)}" alt="">` : f.logo ? html`<img class="logo" src="${size(f.logo)}" alt="">` : f.mark
 export function mountFolders(root, onChange = () => {}) {
   root.classList.add('desk')
   const sheet = document.createElement('article'); sheet.className = 'sheet'; sheet.hidden = true
@@ -75,7 +76,7 @@ export function mountFolders(root, onChange = () => {}) {
   function reach(on) { items.forEach(({ b, list }) => { b.inert = !on; list.inert = !on }) }
   function show(f, card) {
     from = card
-    const visual = f.bands ? html`<div class="bands">${f.bands.map(([n, s]) => html`<div><span>${t(n)}</span><i style="--s:${s / 9}"></i><b>${s.toFixed(1)}</b></div>`)}</div>` : f.shots ? html`<div class="shots">${f.shots.slice(0, 2).map(([src, name]) => html`<img src="${src}" alt="${t(name)}">`)}</div>` : picture(f)
+    const visual = f.bands ? html`<div class="bands">${f.bands.map(([n, s]) => html`<div><span>${t(n)}</span><i style="--s:${s / 9}"></i><b>${s.toFixed(1)}</b></div>`)}</div>` : f.shots ? html`<div class="shots">${f.shots.slice(0, 2).map(([src, name]) => html`<img src="${large(src)}" alt="${t(name)}">`)}</div>` : picture(f, large)
     render(sheet, html`<div class="visual" style="background:${f.bg ?? '#e9e4dc'}">${visual}</div><div class="about"><h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p><p>${t(f.text)}</p>${f.points.length > 0 && html`<ul>${f.points.map(p => html`<li>${t(p)}</li>`)}</ul>`}${f.link && html`<a href="${f.link[1]}" target="_blank" rel="noopener noreferrer">${t(f.link[0])}</a>`}</div><button class="shut" aria-label="${t('Close file')}">&times;</button>`)
     sheet.setAttribute('aria-label', t(f.title)); sheet.hidden = false; reach(false); grow(false)
     const shut = sheet.querySelector('.shut'); shut.onclick = hide; shut.focus({ preventScroll: true })

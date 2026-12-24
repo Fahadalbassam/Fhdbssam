@@ -22,9 +22,7 @@ I started with the room. The first version was just grey boxes, to see if moving
 
 I wanted it white and simple, but not boring. My projects, certificates and CV sit in folders on one page. When you open one, everything else moves out of the way.
 
-It opens with a side bag with my name on the tag. Press it, or wait a moment, and it tips over and everything falls out and slides into place.
-
-The two koi next to my CV are drawn with nothing but text characters, on a small water simulation. Move over the water and it ripples. They're inspired by the koi in *Avatar: The Last Airbender*.
+It opens with a black messenger bag with my name on the keychain. Click it or scroll down and it falls on its back, everything spills out, and the folders arrange themselves to fit your window. You can drag things around too. I made the bag in Blender.
 
 There's a timeline of my certificates, competitions and projects, and the CV can be downloaded as a PDF. In Arabic the whole layout flips.
 
@@ -46,8 +44,7 @@ JavaScript, HTML, CSS, Three.js, GSAP, WebGL and Vite. Hosted on Cloudflare Page
 
 - **Eden and SpaceFS**, for how folders open and everything moves around them
 - **Anas's personal site**, for keeping it simple and keeping the old versions online
-- **Halil Çolak's ASCII animations**, for drawing with text
-- **Avatar: The Last Airbender**, for the koi pond
+- **The Carhartt messenger bag**, for the bag it opens with
 - **The room I grew up in**
 
 ## Run it yourself
@@ -73,10 +70,12 @@ Everything is in the `portfolio` folder:
 | `content.js`, `cv.js`, `toolkit.js` | The words on both sites |
 | `ar.js` | The Arabic |
 | `portfolio.html`, `space.js` | The portfolio |
-| `bag.js` | The bag it opens with |
+| `bag.js`, `spill.js` | The bag it opens with, and how everything spills out of it |
+| `drag.js` | Dragging things around |
+| `pictures.js` | Makes small, fast-loading versions of the pictures for both sites |
+| `opening.js` | What the room shows while it loads, or if a phone cannot open it |
 | `timeline.js` | The timeline: add a line at the top for anything new |
 | `cv-view.js`, `print-cv.js` | The CV page, and the PDF made from it |
-| `pond.js`, `pond-ascii.js`, `koi.js` | The koi pond |
 | `index.html`, `main.js`, `post.js` | The room |
 | `screens.js`, `folders.js` | The room's TV and PC |
 

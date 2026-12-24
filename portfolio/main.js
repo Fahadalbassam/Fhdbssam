@@ -7,6 +7,8 @@ import * as screens from './screens.js'
 import { html, render } from './html.js'
 import { createPost } from './post.js'
 import { t, rtl, onLanguage, languageButton } from './i18n.js'
+import { forRoom } from './picture-paths.js'
+import { waiting, opened, stuck, progress, light as LIGHT, struggled, PORTFOLIO } from './opening.js'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
@@ -17,19 +19,24 @@ const still = reduced ? 0.001 : 1 // multiplies every duration
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({ canvas: $('room'), antialias: false, powerPreference: 'high-performance' })
 const SMALL = Math.min(window.screen.width, window.screen.height) < 600 // a phone: little graphics memory, and too few pixels to show full-size textures
-const REST = Math.min(devicePixelRatio, 1.5) // sharpness when nothing moves
+const REST = LIGHT ? 1 : Math.min(devicePixelRatio, 1.5) // sharpness when nothing moves
 let sharp = Math.min(REST, 1.25) // sharpness while moving, lowered automatically if frames run slow
 renderer.setPixelRatio(REST)
 renderer.shadowMap.enabled = true
 renderer.shadowMap.autoUpdate = false
-const post = createPost(renderer) // antialiasing, ambient occlusion and tone mapping happen in here
+const post = createPost(renderer, LIGHT ? 2 : 4) // antialiasing, ambient occlusion and tone mapping happen in here
 // The room is drawn only when something changed. Whatever changes it calls invalidate().
 let dirty = true, dirtyShadows = true
 const invalidate = (shadows = false) => { dirty = true; dirtyShadows ||= shadows }
 // Every animation asks for a redraw itself, so a change is never missed, however short: with reduced motion on, a whole move fits between two frames.
 gsap.defaults({ onUpdate: () => invalidate(true) })
 const viewMoved = () => invalidate() // the camera moving does not change any shadow
-THREE.DefaultLoadingManager.onProgress = () => invalidate(true) // a texture or image finished loading
+// The room opens once its surfaces (wood, plaster, fabric) are in. Everything that hangs on them loads beside it and appears when it arrives,
+// so one picture that never comes cannot keep the door shut.
+const surfaces = new THREE.LoadingManager()
+surfaces.onProgress = (url, done, all) => progress(done / all)
+THREE.DefaultLoadingManager.onProgress = () => invalidate(true)
+THREE.DefaultLoadingManager.setURLModifier(url => /^\/(art\/|disc\.)/.test(url) ? forRoom(url) : url) // the light version of every picture
 const images = new THREE.ImageLoader()
 const repaint = texture => { texture.needsUpdate = true; invalidate() }
 const scene = new THREE.Scene()
@@ -43,7 +50,7 @@ const light = (color, power, dist, x, y, z, parent = scene) => {
   l.position.set(x, y, z); parent.add(l); return l
 }
 const softShadow = (l, size, near, far, radius) => {
-  l.castShadow = true; l.shadow.mapSize.set(size, size); l.shadow.camera.near = near; l.shadow.camera.far = far
+  l.castShadow = true; l.shadow.mapSize.setScalar(LIGHT ? size / 2 : size); l.shadow.camera.near = near; l.shadow.camera.far = far
   l.shadow.radius = radius; l.shadow.bias = -0.0008; l.shadow.normalBias = 0.012; return l
 }
 softShadow(light('#ffdcb8', 3.7, 0, 0.2, 2.02, -0.5), 1024, 0.05, 7, 6) // chandelier
@@ -57,21 +64,23 @@ const tvGlow = light('#8fc0ff', 0, 3, -1.6, 0.85, 0.25)
 // Reflections and bounced light come from the room itself, photographed from its middle.
 function captureRoom() {
   const target = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), eye = new THREE.CubeCamera(0.05, 10, target)
-  const pmrem = new THREE.PMREMGenerator(renderer); let last = null
+  const pmrem = new THREE.PMREMGenerator(renderer), gl = renderer.getContext(); let last = null
   scene.environment = null; eye.position.set(-0.1, 1.35, 0.1); renderer.shadowMap.needsUpdate = true
   for (let bounce = 0; bounce < 2; bounce++) {
     eye.update(renderer, scene)
     const next = pmrem.fromCubemap(target.texture); scene.environment = next.texture; last?.dispose(); last = next
+    // Chrome on Android refuses to draw point light shadows while a reflection is still plugged into the first slot, and the second bounce was lost
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_CUBE_MAP, null); renderer.resetState()
   }
   target.dispose(); pmrem.dispose(); invalidate(true)
 }
 
 // ---------- materials ----------
-const loader = new THREE.TextureLoader()
+const loader = new THREE.TextureLoader(), surfaceLoader = new THREE.TextureLoader(surfaces)
 // A screen is shown exactly as painted: alpha 0 tells post.js to leave these pixels alone.
 const lit = map => new THREE.MeshBasicMaterial({ map, toneMapped: false, opacity: 0, blending: THREE.NoBlending })
 const load = (url, color = true, wrap = THREE.MirroredRepeatWrapping) => {
-  const t = loader.load(SMALL ? url.replace('/tex/', '/tex/small/') : url, () => t.userData.copies?.forEach(c => { c.needsUpdate = true }))
+  const t = (url.startsWith('/tex/') ? surfaceLoader : loader).load(SMALL ? url.replace('/tex/', '/tex/small/') : url, () => t.userData.copies?.forEach(c => { c.needsUpdate = true }))
   if (color) t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = wrap; t.anisotropy = 8
   return t
@@ -321,7 +330,7 @@ for (let i = 0; i < 4; i++) box(bed, 0.405, 0.6, 0.05, '#1e3147', -0.618 + i * 0
 const wave = (x, y) => Math.sin(x * 7 + Math.sin(y * 5) * 1.6) * 0.5 + Math.sin(y * 9 + x * 4 + Math.sin(x * 11)) * 0.3 + Math.sin(x * 21 - y * 15 + Math.sin(y * 17) * 1.4) * 0.16
 // The duvet's shape comes from a cloth simulation, saved as a 171 by 141 grid of points in tenths of a millimetre.
 const duvet = add(bed, new THREE.BufferGeometry(), mat('#f6f1e6', { side: THREE.DoubleSide, roughness: 0.95, normalMap: rescaled(T.crease, 1.7, 1.4), normalScale: relief(0.45) }))
-new THREE.FileLoader().setResponseType('arraybuffer').load('/models/duvet.bin', data => {
+new THREE.FileLoader(surfaces).setResponseType('arraybuffer').load('/models/duvet.bin', data => {
   const NX = 171, NZ = 141, N = NX * NZ, index = [], uv = [], at = (i, j) => i * NZ + j
   for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
     uv.push(i / (NX - 1), j / (NZ - 1)); const k = at(i, j)
@@ -761,7 +770,7 @@ function showMedal() {
   $('caption').hidden = true
   showCard(html`
     <button class="close" aria-label="${t('Close')}">&times;</button>
-    ${p.src && html`<img class="photo" src="${p.src}" alt="${t(p.alt)}" style="--focus:${p.focus ?? '0%'}">`}
+    ${p.src && html`<img class="photo" src="${forRoom(p.src)}" alt="${t(p.alt)}" style="--focus:${p.focus ?? '0%'}">`}
     <h2>${t(name)}</h2><p class="place">${t(sub)}</p>${p.text && html`<p>${t(p.text)}</p>`}
     ${p.facts && html`<dl>${factList(p.facts)}</dl>`}
     ${p.link && html`<a class="next" href="${p.link[1]}" target="_blank" rel="noopener noreferrer">${t(p.link[0])}</a>`}`, () => move('medals'))
@@ -1106,7 +1115,6 @@ addEventListener('keydown', e => {
 
 // ---------- the PC screen ----------
 // a small browser showing the portfolio; the address opens the real page
-const PORTFOLIO = import.meta.env.VITE_PORTFOLIO || '/portfolio.html' // where the portfolio lives; set it when the room has its own domain
 render($('pc'), html`<div class="browser"><button disabled>&#8249;</button><a href="${PORTFOLIO}" target="_blank" rel="noopener noreferrer"><b dir="ltr">fhdbssam.com</b><span></span></a></div><div id="page"><div id="desk"></div></div>`)
 const pcBack = $('pc').querySelector('button')
 const folders = mountFolders($('desk'), name => { pcBack.disabled = !name })
@@ -1244,6 +1252,7 @@ if (!reduced && window.isSecureContext && 'DeviceOrientationEvent' in window && 
 
 // ---------- loop ----------
 function resize() {
+  if (!innerWidth || !innerHeight) return // a page opened in the background has no size yet; it gets one when it is shown
   renderer.setSize(innerWidth, innerHeight, false); post.resize()
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix()
   fly(at, 0.001); invalidate()
@@ -1290,7 +1299,7 @@ function loop(now) {
   if (turntable && picked !== null && !reduced) { platter.rotation.y -= dt * 3.5; RECORDS[picked].vinyl.rotation.y -= dt * 3.5 }
   renderer.shadowMap.needsUpdate = dirtyShadows; dirtyShadows = false
   post.render(scene, camera); drawn++
-  if (!$('loading').hidden && !renderer.getContext().isContextLost()) $('loading').hidden = true
+  if (!renderer.getContext().isContextLost()) opened()
 }
 // Dynamic resolution: if half a second of movement averages under 50 frames a second, draw fewer pixels.
 function tuneSharpness(gap) {
@@ -1303,7 +1312,7 @@ function relabel() {
   document.title = t("Fahad's room")
   $('room').setAttribute('aria-label', t("3D model of Fahad's childhood room. Use the buttons below to move around it."))
   $('card').setAttribute('aria-label', t('Details')); $('pc').setAttribute('aria-label', t('PC screen')); $('dock').setAttribute('aria-label', t('Places in the room')); $('music').setAttribute('aria-label', t('Music'))
-  $('tilt').textContent = t('Tilt to look'); $('loading').textContent = t('Opening the room…')
+  $('tilt').textContent = t('Tilt to look')
   $('stop').textContent = t('Stop'); $('stop').setAttribute('aria-label', t('Stop the music'))
   pcBack.setAttribute('aria-label', t('Close folder')); render($('pc').querySelector('a span'), html`${t('Open portfolio')} <i class="out">&#8599;</i>`)
   buildDock(); caption()
@@ -1322,12 +1331,18 @@ caption()
 // compile every material first, so nothing stutters the first time it comes into view
 renderer.setRenderTarget(post.target)
 fixed.push(ch, bench, arm, shoes, cds, rack); fixed.forEach(join)
-const compiled = renderer.compileAsync(scene, camera), loaded = new Promise(done => { THREE.DefaultLoadingManager.onLoad = done })
-Promise.all([compiled, loaded]).then(() => { captureRoom(); prev = performance.now(); renderer.setAnimationLoop(loop) })
-// A browser short of memory can take the graphics away and give them back empty. three.js uploads its textures and
-// models again by itself; what the room rendered for itself (reflections, shadows, the picture on screen) is redone here.
-cv.addEventListener('webglcontextlost', () => { $('loading').hidden = false })
-cv.addEventListener('webglcontextrestored', captureRoom)
+const compiled = renderer.compileAsync(scene, camera), loaded = new Promise(done => { surfaces.onLoad = done })
+let ready = false
+const lost = () => renderer.getContext().isContextLost()
+Promise.all([compiled, loaded]).then(() => { ready = true; if (!lost()) captureRoom(); prev = performance.now(); renderer.setAnimationLoop(loop) }).catch(error => { console.error(error); stuck() })
+// A browser short of memory can take the graphics away. If it gives them back they are empty: three.js uploads its textures and models
+// again by itself, and what the room rendered for itself (reflections, shadows, the picture on screen) is redone here. Some phones never
+// give them back, so there is always a way to try again, and that try is a lighter room.
+cv.addEventListener('webglcontextlost', () => { struggled(); stuck() })
+cv.addEventListener('webglcontextrestored', () => { waiting(); if (ready) captureRoom() })
+// Coming back to the page: phones may have dropped the picture while it was away, so it is drawn again
+addEventListener('pageshow', e => { if (e.persisted && lost()) location.reload(); else invalidate(true) })
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { resize(); invalidate(true) } })
 if (import.meta.env.DEV) window.__room = { settle() { gsap.globalTimeline.getChildren().forEach(t => t.progress(1)); invalidate(true); loop(performance.now()) }, move, pickRecord, pickGame, togglePS2, onTilt, drift, post, renderer, facing, view, get sharp() { return sharp }, get frames() { return drawn }, scene, bench, arm, get at() { return at }, get ps2Open() { return ps2Open }, get tv() { return [tvMode, tvProject] }, get record() { return [picked, spinning, !!player] }, info: renderer.info, camera, disc, medals, tvSide, ward, get project() { return openProject } }
 
 // ---------- liquid glass ----------

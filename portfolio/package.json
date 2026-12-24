@@ -3,10 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 5188 --strictPort",
+    "dev": "node pictures.js && vite --port 5188 --strictPort",
     "build": "vite build",
-    "build:portfolio": "node print-cv.js && vite build --config vite.portfolio.js",
-    "build:room": "vite build --config vite.room.js",
+    "pictures": "node pictures.js",
+    "build:portfolio": "node pictures.js && node print-cv.js && vite build --config vite.portfolio.js",
+    "build:room": "node pictures.js && vite build --config vite.room.js",
     "preview": "vite preview --port 5189 --strictPort",
     "build:cv": "node print-cv.js"
   },
@@ -16,6 +17,7 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "sharp": "^0.35.6",
     "vite": "^8.4.5"
   }
 }
