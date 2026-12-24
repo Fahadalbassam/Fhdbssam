@@ -39,6 +39,6 @@ for (const src of room) make(src, forRoom(src), {}, s => s.webp({ quality: 86, e
 
 for (let n = 0; n < jobs.length; n += 8) await Promise.all(jobs.slice(n, n + 8).map(run => run())) // a few at a time: decoding all of them at once needs a lot of memory
 const text = JSON.stringify(shapes, null, 1) + '\n'
-if (!existsSync('pictures.json') || readFileSync('pictures.json', 'utf8') !== text) writeFileSync('pictures.json', text)
+if (!existsSync('pictures.json') || readFileSync('pictures.json', 'utf8').replaceAll('\r', '') !== text) writeFileSync('pictures.json', text)
 console.log(`${pictures.size + room.size} pictures and ${logos.size} logos ready, ${jobs.length} made now`)
 if (standIns) console.log(`My own photos and screenshots are not in this repo, so ${standIns} grey pictures were made to stand in for them.`)

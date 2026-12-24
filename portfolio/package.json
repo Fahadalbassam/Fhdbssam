@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node pictures.js && vite --port 5188 --strictPort",
-    "build": "vite build",
+    "build": "node pictures.js && vite build",
     "pictures": "node pictures.js",
     "build:portfolio": "node pictures.js && node print-cv.js && vite build --config vite.portfolio.js",
     "build:room": "node pictures.js && vite build --config vite.room.js",
