@@ -61,11 +61,16 @@ light('#a8c4ff', 0.16, 1.6, -0.75, 1.1, -1.55) // monitors
 light('#ffe6cc', 0.5, 2.4, -1.75, 2.2, -1.25) // washes the medals wall
 const tvGlow = light('#8fc0ff', 0, 3, -1.6, 0.85, 0.25)
 
-// Reflections and bounced light come from the room itself, photographed from its middle.
+// Reflections and bounced light come from the room itself, photographed from its middle. Until that photo exists the room reflects black.
+// Going from no reflection to one makes the graphics card prepare every material a second time, with the page frozen: 20 seconds on a first
+// visit. Black looks the same as none, and the photo that replaces it has the same size, so everything is prepared once, in the background.
+const REFLECTION = 256
+const black = (() => { const p = new THREE.PMREMGenerator(renderer), t = p.fromScene(new THREE.Scene(), 0, 0.1, 100, { size: REFLECTION }); p.dispose(); return t.texture })()
+scene.environment = black
 function captureRoom() {
-  const target = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), eye = new THREE.CubeCamera(0.05, 10, target)
+  const target = new THREE.WebGLCubeRenderTarget(REFLECTION, { type: THREE.HalfFloatType }), eye = new THREE.CubeCamera(0.05, 10, target)
   const pmrem = new THREE.PMREMGenerator(renderer), gl = renderer.getContext(); let last = null
-  scene.environment = null; eye.position.set(-0.1, 1.35, 0.1); renderer.shadowMap.needsUpdate = true
+  scene.environment = black; eye.position.set(-0.1, 1.35, 0.1); renderer.shadowMap.needsUpdate = true
   for (let bounce = 0; bounce < 2; bounce++) {
     eye.update(renderer, scene)
     const next = pmrem.fromCubemap(target.texture); scene.environment = next.texture; last?.dispose(); last = next
@@ -76,11 +81,17 @@ function captureRoom() {
 }
 
 // ---------- materials ----------
-const loader = new THREE.TextureLoader(), surfaceLoader = new THREE.TextureLoader(surfaces)
+const loader = new THREE.TextureLoader()
+// The surfaces are large, so they are decoded in the background, already upside down, which is how WebGL wants them.
+const surfaceLoader = new THREE.ImageBitmapLoader(surfaces).setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })
 // A screen is shown exactly as painted: alpha 0 tells post.js to leave these pixels alone.
 const lit = map => new THREE.MeshBasicMaterial({ map, toneMapped: false, opacity: 0, blending: THREE.NoBlending })
 const load = (url, color = true, wrap = THREE.MirroredRepeatWrapping) => {
-  const t = (url.startsWith('/tex/') ? surfaceLoader : loader).load(SMALL ? url.replace('/tex/', '/tex/small/') : url, () => t.userData.copies?.forEach(c => { c.needsUpdate = true }))
+  const surface = url.startsWith('/tex/'), t = surface ? new THREE.Texture() : loader.load(url)
+  if (surface) {
+    t.flipY = false
+    surfaceLoader.load(SMALL ? url.replace('/tex/', '/tex/small/') : url, image => { t.image = image; for (const c of [t, ...t.userData.copies ?? []]) c.needsUpdate = true })
+  }
   if (color) t.colorSpace = THREE.SRGBColorSpace
   t.wrapS = t.wrapT = wrap; t.anisotropy = 8
   return t
@@ -1359,13 +1370,13 @@ document.querySelectorAll('.glass').forEach((el, n) => {
     const W = el.offsetWidth, H = el.offsetHeight; if (!W || !H) return
     const k = 0.5, w = Math.ceil(W * k), h = Math.ceil(H * k), R = Math.min(parseFloat(getComputedStyle(el).borderRadius) || 0, H / 2) * k, rim = Math.min(26, H / 2.4) * k
     const c = document.createElement('canvas'); c.width = w; c.height = h
-    const x = c.getContext('2d'), d = x.createImageData(w, h)
+    const x = c.getContext('2d', { willReadFrequently: true }), d = x.createImageData(w, h), rgba = d.data // read straight back below, so it stays off the graphics card
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { // push the backdrop outwards near the rounded edge, like a lens
       const px = i + 0.5 - w / 2, py = j + 0.5 - h / 2, qx = Math.abs(px) - (w / 2 - R), qy = Math.abs(py) - (h / 2 - R)
       const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy), depth = R - len - Math.min(Math.max(qx, qy), 0)
       let nx = 0, ny = 0; if (len > 0) { nx = ox / len; ny = oy / len } else if (qx > qy) nx = 1; else ny = 1
       const f = Math.max(0, 1 - depth / rim) ** 2, o = (j * w + i) * 4
-      d.data[o] = 128 - Math.sign(px) * nx * f * 127; d.data[o + 1] = 128 - Math.sign(py) * ny * f * 127; d.data[o + 2] = 128; d.data[o + 3] = 255
+      rgba[o] = 128 - Math.sign(px) * nx * f * 127; rgba[o + 1] = 128 - Math.sign(py) * ny * f * 127; rgba[o + 2] = 128; rgba[o + 3] = 255
     }
     x.putImageData(d, 0, 0)
     map.setAttribute('href', c.toDataURL()); map.setAttribute('width', W); map.setAttribute('height', H)
