@@ -7,6 +7,18 @@
   1200,
   720
  ],
+ "/art/files/career-chat.jpg": [
+  1440,
+  712
+ ],
+ "/art/files/career-home.jpg": [
+  1440,
+  712
+ ],
+ "/art/files/career-match.jpg": [
+  1440,
+  712
+ ],
  "/art/files/champ.jpg": [
   1200,
   848
@@ -14,6 +26,26 @@
  "/art/files/farq.jpg": [
   1200,
   825
+ ],
+ "/art/files/gulf-admin-products.jpg": [
+  1440,
+  712
+ ],
+ "/art/files/gulf-cart.jpg": [
+  1440,
+  712
+ ],
+ "/art/files/gulf-cover.jpg": [
+  860,
+  576
+ ],
+ "/art/files/gulf-product.jpg": [
+  1440,
+  712
+ ],
+ "/art/files/gulf-shop.jpg": [
+  1440,
+  712
  ],
  "/art/files/jnbk-home.jpg": [
   1600,
@@ -27,9 +59,21 @@
   1600,
   791
  ],
+ "/art/files/jnbk-services.jpg": [
+  1600,
+  779
+ ],
  "/art/files/mockhub-card.jpg": [
   1360,
   850
+ ],
+ "/art/files/mockhub-city.jpg": [
+  1430,
+  958
+ ],
+ "/art/files/mockhub-home-ar.jpg": [
+  1360,
+  672
  ],
  "/art/files/mockhub-home.jpg": [
   1360,
@@ -39,21 +83,49 @@
   1360,
   850
  ],
- "/art/files/mockhub-logo.png": [
-  738,
-  218
+ "/art/files/option-app.jpg": [
+  2040,
+  1009
+ ],
+ "/art/files/option-results.jpg": [
+  1104,
+  546
+ ],
+ "/art/files/option-runtime.jpg": [
+  1600,
+  791
  ],
  "/art/files/pcep.jpg": [
   1200,
   849
  ],
+ "/art/files/planner-reminders.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/planner-screens.jpg": [
+  1600,
+  791
+ ],
  "/art/files/planner.jpg": [
   1200,
   857
  ],
+ "/art/files/regi-compare.jpg": [
+  2040,
+  1009
+ ],
+ "/art/files/regi-timetable.jpg": [
+  2040,
+  1009
+ ],
  "/art/files/scrum.jpg": [
   1200,
   849
+ ],
+ "/art/files/selah-assistant.jpg": [
+  1200,
+  593
  ],
  "/art/files/selah-dark.jpg": [
   1280,
@@ -63,9 +135,9 @@
   1280,
   633
  ],
- "/art/files/selah-logo.png": [
-  564,
-  192
+ "/art/files/selah-review.jpg": [
+  1200,
+  593
  ],
  "/art/files/suhail.jpg": [
   1200,
@@ -79,16 +151,12 @@
   600,
   420
  ],
- "/pictures/dealership.svg": [
-  600,
-  420
- ],
- "/pictures/gulf-parts.svg": [
-  600,
-  420
- ],
  "/pictures/regi.svg": [
   600,
   420
+ ],
+ "/pictures/selah.svg": [
+  600,
+  402
  ]
 }

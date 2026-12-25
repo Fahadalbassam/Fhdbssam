@@ -32,11 +32,11 @@ const when = value => html`<time datetime="${value}">${new Intl.DateTimeFormat(r
 const event = e => { const inside = html`${when(e.month)}<span><b>${t(e.title)}</b><small>${t(e.note)}</small></span>`; return html`<li>${e.href ? html`<a href="${e.href}">${inside}</a>` : html`<div>${inside}</div>`}</li>` }
 const years = [...new Set(TIMELINE.map(e => e.month.slice(0, 4)))]
 const timelinePage = () => html`<h2>${t('Timeline')}</h2>${years.map(y => html`<section><h3>${y}</h3><ol>${TIMELINE.filter(e => e.month.startsWith(y)).map(e => event(e))}</ol></section>`)}`
-// several pictures: the logo covers them until the file is open, then one is large and the rest are picked from below it
+// several pictures: the front covers them until the file is open, then one is large and the rest are picked from below it
 const SHOTS = { w: 600, h: 402 }
 const shotsView = f => html`<div class="stage">${f.shots.map(([src, name], i) => img(src, t(name), i ? '' : 'on'))}</div>
-  <div class="strip">${f.shots.map(([src, name], i) => html`<button data-shot="${i}" aria-pressed="${i === 0}" aria-label="${t(name)}">${img(src)}</button>`)}</div>
-  <span class="cover" style="background:${f.bg}">${img(f.logo)}</span>`
+  <div class="strip" style="--n:${Math.max(3, f.shots.length)}">${f.shots.map(([src, name], i) => html`<button data-shot="${i}" aria-pressed="${i === 0}" aria-label="${t(name)}">${img(src)}</button>`)}</div>
+  <span class="cover ${f.logo ? 'mark' : ''}" style="background:${f.bg}">${img(f.src)}</span>`
 const PROJECT = id => DATA.find(d => d.id === 'projects').files.find(f => f.id === id)
 const toolsPage = f => html`<h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p>
   <ul class="tools">${f.tools.map(([name, logo, used]) => html`<li>${used ? html`<button data-used="${used.join(' ')}" aria-pressed="false">${tool(name, logo)}</button>` : html`<div>${tool(name, logo)}</div>`}</li>`)}</ul>
