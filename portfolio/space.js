@@ -3,7 +3,7 @@
 // What is open lives in the address (#projects/regi), so the Back button and shared links work.
 import { FOLDERS } from './content.js'
 import { TOOLKIT } from './toolkit.js'
-import { CV } from './cv.js'
+import { CV, EMAIL } from './cv.js'
 import { cvPage, cvFile } from './cv-view.js'
 import { TIMELINE } from './timeline.js'
 import { messengerBag, LANDS, PULLED } from './bag.js'
@@ -62,7 +62,7 @@ export function mountSpace(root, crumbs) {
     moved.clear()
     render(root, html`
       <section class="intro"><p>${t('Always learning,\nalways will be.')}</p>
-        <div>${outside('GitHub', 'https://github.com/Fahadalbassam')}${outside('LinkedIn', 'https://www.linkedin.com/in/fahad-albassam-2a489727b/')}<a class="clock" href="#timeline" aria-label="${t('Timeline')}" title="${t('Timeline')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></a></div></section>
+        <div><a class="out mail" href="mailto:${EMAIL}"><bdi>${EMAIL}</bdi></a>${outside('GitHub', 'https://github.com/Fahadalbassam')}${outside('LinkedIn', 'https://www.linkedin.com/in/fahad-albassam-2a489727b/')}<a class="clock" href="#timeline" aria-label="${t('Timeline')}" title="${t('Timeline')}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></a></div></section>
       ${DATA.map(d => html`
         <a class="folder" data-id="${d.id}"><svg viewBox="0 0 200 160" aria-hidden="true"><path d="M14 6H64C80 6 80 26 96 26H186Q200 26 200 40V146Q200 160 186 160H14Q0 160 0 146V20Q0 6 14 6Z"/></svg>
           ${d.files.slice(0, 3).map(f => html`<span class="peek" aria-hidden="true">${f.src ? img(f.src) : f.tools ? f.tools.slice(0, 4).map(([, logo]) => icon(logo)) : t(f.title)}</span>`)}
