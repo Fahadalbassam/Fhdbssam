@@ -76,7 +76,7 @@ const line = (href, name, about, sort, size, out, id) => html`<li data-row="${id
 // A folder with sections: the first ones have covers large enough to see the work, the rest are rows
 const sectioned = d => d.sections.map(s => html`<li class="section" data-section="${s.id}"><h3><a href="#files/${d.id}/${s.id}">${t(s.name)}</a></h3><p>${t(s.about)}${s.also && html`<span>. ${t('Also:')} ${s.also.map((id, i) => html`${i > 0 && (rtl() ? '، ' : ', ')}<a href="#files/${d.id}/${id}">${t(d.files.find(f => f.id === id).title)}</a>`)}</span>`}</p></li>
   ${d.files.filter(f => f.section === s.id).map(f => s.covers ? html`<li data-row="${f.id}"><a class="line big" href="#files/${d.id}/${f.id}"><b>${t(f.title)}</b><span>${t(f.tag)}</span></a></li>` : line(`#files/${d.id}/${f.id}`, t(f.title), t(f.tag), '', '', false, f.id))}`)
-const BEHIND = [['Timeline', '#timeline'], ['Freelancing', '#about/freelancing']], PEEK = 38 // the papers behind the CV, the farthest first, and how much of each shows above the next
+const BEHIND = [['Looking for', '#about/looking-for'], ['Freelancing', '#about/freelancing']], PEEK = 38 // the papers behind the CV, the farthest first, and how much of each shows above the next
 const BLANK = html`target="_blank" rel="noopener noreferrer"`
 
 export function mountSpace(root, crumbs) {

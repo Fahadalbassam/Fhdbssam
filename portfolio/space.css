@@ -96,7 +96,8 @@ html[lang=ar] .cap { line-height: 1.5 } html[lang=ar] .cap :is(b, span) { paddin
 .save.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity .3s .15s, transform .6s var(--spring) .15s }
 
 /* the papers behind the CV */
-.behind { position: absolute; left: 0; top: 0; transform-origin: 0 0; border-radius: 3px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; box-shadow: 0 0 0 1px #1113180f, 0 6px 18px #11131814; transition: transform .85s var(--spring), opacity .28s }
+.behind { position: absolute; left: 0; top: 0; transform-origin: 0 0; border-radius: 3px; background: #fff; color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; box-shadow: 0 0 0 1px #1113180f, 0 6px 18px #11131814; transition: transform .85s var(--spring), opacity .28s, translate .35s var(--spring) }
+.behind:is(:hover, :focus-visible) { translate: 0 -9px } /* it creeps out from behind the CV */
 .behind span { display: block; padding: 0 18px; line-height: 36px } .behind:hover span { text-decoration: underline; text-underline-offset: 4px } .behind:focus-visible { outline: 2px solid var(--blue, #2f55d4); outline-offset: -3px }
 #space:is(.waiting, .unpacking) .behind { opacity: 0 !important } .jump .behind { transition: none }
 /* the timeline, opened from the clock beside the links */
