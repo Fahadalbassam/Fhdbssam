@@ -1,7 +1,7 @@
 // The CV as a page.
 export const CV = {
   en: {
-    name: 'Fahad Al-Bassam', place: 'Dammam, Saudi Arabia', portfolio: 'Portfolio',
+    name: 'Fahad Al-Bassam', place: 'Dammam, Saudi Arabia',
     summary: 'Final-year Computer Science student with an interest in finance. Strong at using AI tools to build faster, integrating APIs and services, and working well in teams. Freelancing and competing alongside university; seeking an internship or co-op of 8 weeks or more.',
     sections: [
       { title: 'Education', items: [{ title: 'Imam Abdulrahman Bin Faisal University', note: 'B.S. Computer Science, expected June 2027' }] },
@@ -23,7 +23,7 @@ export const CV = {
     ],
   },
   ar: {
-    name: 'فهد البسام', place: 'الدمام، المملكة العربية السعودية', portfolio: 'معرض أعمالي',
+    name: 'فهد البسام', place: 'الدمام، المملكة العربية السعودية',
     summary: 'طالب علوم حاسب في السنة الأخيرة، مهتم بالمجال المالي. أجيد استخدام أدوات الذكاء الاصطناعي لتسريع البناء، وربط الواجهات البرمجية والخدمات، والعمل ضمن فريق. أعمل لحسابي الخاص وأشارك في المنافسات إلى جانب الجامعة، وأبحث عن تدريب صيفي أو تعاوني لمدة 8 أسابيع أو أكثر.',
     sections: [
       { title: 'التعليم', items: [{ title: 'جامعة الإمام عبدالرحمن بن فيصل', note: 'بكالوريوس علوم الحاسب، التخرج المتوقع يونيو 2027' }] },
