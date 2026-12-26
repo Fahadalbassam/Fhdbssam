@@ -15,7 +15,7 @@ export const PAGES = [
   { id: 'about', name: 'About us', about: 'Your story and what you do, mostly text', price: 75 }, { id: 'services', name: 'Services and prices', about: 'A list of your services, with or without prices', price: 125 }, { id: 'gallery', name: 'Work or photos', about: 'A gallery of your work or your place', price: 125 },
   { id: 'contact', name: 'Contact', about: 'Your contact details, a map and one inquiry form', price: 125 }, { id: 'faq', name: 'Common questions', about: 'Your customers’ questions with short answers', price: 75 }, { id: 'team', name: 'Team', about: 'Names and roles, with a photo of each person', price: 75 },
 ]
-const ADDONS = [
+export const ADDONS = [
   { id: 'form', name: 'Inquiry form', about: 'Visitors write to you, and it reaches your email', price: 50, days: [1, 1],
     included: ['One standard form for a name, contact details and a message', 'Each message goes to one email address of yours'], not: ['Advanced forms or links to other systems. Those need a quote'] },
   { id: 'calendar', name: 'Booking calendar', about: 'Through a ready-made tool. If it has a subscription, you pay it', price: 100, days: [1, 2],
@@ -28,7 +28,7 @@ export const GOOD_TO_KNOW = ['The working days start once I have your text, imag
 export const PAGE_PRICES = ['SAR 75: simple pages that are mostly text', 'SAR 125: pages with more layout, a gallery, prices or a form', 'Custom features on a page need a quote']
 const PAGE_DAYS = [1, 2], LANGUAGE_DAYS = [2, 4]
 
-export const empty = { site: '', language: 'ar', pages: [], add: [], name: '', note: '' }
+export const empty = { site: '', language: 'ar', pages: [], add: [], who: '', email: '', name: '', note: '' }
 const site = s => WEBSITES.find(w => w.id === s.site)
 // The Contact page comes with a form. Adding that page takes the paid form off, so one form is never charged twice. Picking it again after that means a second form.
 const withPages = (s, pages) => ({ ...s, pages, add: pages.includes('contact') && !s.pages.includes('contact') ? s.add.filter(id => id !== 'form') : s.add })

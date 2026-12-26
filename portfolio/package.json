@@ -7,7 +7,7 @@
     "build": "node pictures.js && vite build",
     "test": "node --test tests/*.test.js",
     "pictures": "node pictures.js",
-    "build:portfolio": "node pictures.js && node print-cv.js && vite build --config vite.portfolio.js",
+    "build:portfolio": "node pictures.js && node print-cv.js && vite build --config vite.portfolio.js && vite build --config vite.worker.js",
     "build:room": "node pictures.js && vite build --config vite.room.js",
     "preview": "vite preview --port 5189 --strictPort",
     "build:cv": "node print-cv.js"
