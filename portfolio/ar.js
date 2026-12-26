@@ -416,4 +416,6 @@ export default {
   'Reply to this email to answer them directly.': 'رد على هذه الرسالة ليصل ردك إلى العميل مباشرة.',
   'See my work': 'شاهد أعمالي',
   'The brief': 'الملخص',
+  'New website brief': 'ملخص موقع جديد',
+  'quote request': 'طلب عرض سعر',
 }

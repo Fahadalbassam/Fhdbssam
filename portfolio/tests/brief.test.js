@@ -17,8 +17,8 @@ test('a brief goes to me and a copy goes to the sender, in one call', async () =
   for (const m of [mine, theirs]) { assert.match(m.from, /<hello@fhdbssam\.com>$/); assert.match(m.text, /SAR 925/); assert.match(m.html, /SAR 925/) }
   assert.match(theirs.text, /usually reply within a day/); assert.doesNotMatch(theirs.text, /Hi Fahad|after you review/)
 })
-test('the copy follows the language of the page', () => {
-  const theirs = emails(read({ ...good, lang: 'ar' }))[1]; assert.match(theirs.subject, /وصلني/); assert.match(theirs.text, /925 ريال/); assert.match(theirs.html, /dir="rtl"/)
+test('both emails follow the language of the page', () => {
+  const [mine, theirs] = emails(read({ ...good, who: 'سارة', lang: 'ar' })); assert.equal(mine.subject, 'ملخص موقع جديد: سارة، 925 ريال'); assert.equal(emails(read({ ...good, who: 'سارة', lang: 'ar', site: 'quote' }))[0].subject, 'ملخص موقع جديد: سارة، طلب عرض سعر'); assert.equal(emails(read(good))[0].subject, 'New website brief: Sara, SAR 925'); assert.match(theirs.subject, /وصلني/); assert.match(theirs.text, /925 ريال/); assert.match(theirs.html, /dir="rtl"/)
 })
 test('text cannot become code, and links are not passed on to a stranger', () => {
   const [mine, theirs] = emails(read({ ...good, name: '<b>x</b>', note: 'win at evil.com now' }))

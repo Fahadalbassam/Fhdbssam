@@ -34,13 +34,13 @@ async function human(token, ip, secret) {
 }
 
 export function emails({ s, lang, from }) {
-  const { t, money, message } = wording(lang), quote = s.site === QUOTE.id, price = quote ? 'quote request' : money(total(s))
+  const { t, comma, money, message } = wording(lang), quote = s.site === QUOTE.id, about = `${s.who}${comma}${quote ? t('quote request') : money(total(s))}`
   // a stranger's address can be typed into the form, so links in free text are never passed on to it
   const clean = v => LINK.test(v) ? '' : v, theirs = { ...s, name: clean(s.name), note: clean(s.note) }
   const hello = `${t('Hi')} ${s.who}${lang === 'ar' ? '،' : ','}`, thanks = t('Thanks for your brief. I usually reply within a day.'), next = t('I’ll confirm the scope, timeline, and final quote after reviewing your brief.'), add = t('To add anything, just reply to this email.'), stray = t('If you did not send this brief, you can ignore this email.')
   return [
-    { from: `Website brief <${SENDER}>`, to: [EMAIL], reply_to: s.email, subject: `New website brief: ${s.who}, ${price}`, text: message(s, { from }),
-      html: letter({ s, lang, from, preview: `${s.who}, ${price}`, title: `${t('New brief from')} ${s.who}`, intro: [t('Reply to this email to answer them directly.')], brief: t('The brief') }) },
+    { from: `Website brief <${SENDER}>`, to: [EMAIL], reply_to: s.email, subject: `${t('New website brief')}: ${about}`, text: message(s, { from }),
+      html: letter({ s, lang, from, preview: about, title: `${t('New brief from')} ${s.who}`, intro: [t('Reply to this email to answer them directly.')], brief: t('The brief') }) },
     { from: `${t('Fahad Al-Bassam')} <${SENDER}>`, to: [s.email], reply_to: EMAIL, subject: t('I received your website brief'),
       text: [hello, `${thanks} ${next}`, add, `${t('Fahad Al-Bassam')}\n${PORTFOLIO}`, `${t('Your copy')}\n\n${message(theirs, { from, copy: true })}`, stray].join('\n\n'),
       html: letter({ s: theirs, lang, from, preview: thanks, title: t('I received your website brief'), intro: [hello, `${thanks} ${next}`, add], brief: t('Your brief'), button: [t('See my work'), `${PORTFOLIO}?lang=${lang}`], foot: stray }) },
