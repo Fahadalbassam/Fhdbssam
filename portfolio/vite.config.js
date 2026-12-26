@@ -4,5 +4,5 @@ const headers = Object.fromEntries(readFileSync(new URL('./public/_headers', imp
   const [name, ...value] = l.trim().split(': '); return [name, value.join(': ').replace('; upgrade-insecure-requests', '')]
 }))
 delete headers['Strict-Transport-Security']
-// Two pages: the room and the portfolio it opens.
-export default { build: { rolldownOptions: { input: ['index.html', 'portfolio.html'] } }, preview: { headers } }
+// The room, the portfolio it opens, and the website estimate.
+export default { build: { rolldownOptions: { input: ['index.html', 'portfolio.html', 'estimate/index.html'] } }, preview: { headers } }

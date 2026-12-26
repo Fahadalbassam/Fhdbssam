@@ -18,5 +18,5 @@ export default ({ mode }) => {
       writeFileSync(`${OUT}/licenses.txt`, Object.entries(LICENCES).map(([name, from]) => `${name}\n\n${readFileSync(`node_modules/${from}/LICENSE`, 'utf8')}`).join('\n\n----------\n\n'))
     },
   }
-  return { publicDir: false, plugins: [site], define: { 'import.meta.env.VITE_ROOM': JSON.stringify(ROOM) }, build: { outDir: OUT, rolldownOptions: { input: 'portfolio.html' } } }
+  return { publicDir: false, plugins: [site], define: { 'import.meta.env.VITE_ROOM': JSON.stringify(ROOM) }, build: { outDir: OUT, rolldownOptions: { input: ['portfolio.html', 'estimate/index.html'] } } }
 }

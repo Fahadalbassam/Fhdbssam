@@ -72,6 +72,6 @@ export const FOLDERS = [
     { title: 'Freelancing', tag: 'Websites, Arabic first', mark: '</>', bg: '#dcebe2', text: 'I design and build websites alongside my studies, in Arabic first or in both languages.', lists: [
       ['What I make', ['Landing pages, in Arabic or both languages', 'Websites for services and businesses', 'Personal portfolios', 'Redesigns with a clear scope']],
       ['What I can add', ['Custom interactions and prototypes', 'Simple registration or booking', 'Connecting services that have clear documentation', 'Domain, hosting and launch setup']],
-    ], points: [], see: [['See website samples', '#files/designs/website-samples']], mail: ['Email me', 'A website'], chat: 'Hi Fahad, I want to ask about a website.' },
+    ], points: [], see: [['See website samples', '#files/designs/website-samples']], estimate: true, mail: ['Email me', 'A website'], chat: 'Hi Fahad, I want to ask about a website.' },
   ]],
 ]

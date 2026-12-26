@@ -7,14 +7,15 @@ import { writeUpPage, slide } from './write-up-view.js'
 import { pressOffices, stopOffices } from './offices.js'
 import { TOOLKIT } from './toolkit.js'
 import { CV } from './cv.js'
-import { cvPage, cvFile, EMAIL, PHONE } from './cv-view.js'
+import { cvPage, cvFile } from './cv-view.js'
+import { EMAIL, PHONE } from './addresses.js'
 import { TIMELINE } from './timeline.js'
 import { messengerBag, LANDS, PULLED } from './bag.js'
 import { toPlace, toFolder } from './spill.js'
 import { draggable } from './drag.js'
 import { pictureViewer } from './viewer.js'
 import { copyButton, copyLink } from './share.js'
-import { t, rtl, onLanguage, fileCount } from './i18n.js'
+import { t, rtl, onLanguage, fileCount, inThisLanguage } from './i18n.js'
 import { html, render } from './html.js'
 import { small, large, logo as mark } from './picture-paths.js'
 import SHAPES from './pictures.json'
@@ -36,11 +37,12 @@ const wake = el => { for (const i of el.querySelectorAll('img[data-src]')) { i.s
 const outside = (label, href) => html`<a class="out" href="${href}" target="_blank" rel="noopener noreferrer">${t(label)}</a>`
 const inside = (label, href) => html`<a class="see" href="${href}">${t(label)}</a>`
 const chat = (message, about) => html`<a class="see" href="https://wa.me/${PHONE.replace(/\D/g, '')}?text=${encodeURIComponent(t(message).replace('{}', t(about)))}" target="_blank" rel="noopener">${t('Message me on WhatsApp')}</a>` // opens a chat with me, with the message written but not sent
+const estimate = from => html`<a class="${from ? 'see' : 'out'}" href="${inThisLanguage('/estimate/')}${from ? '&from=' + from : ''}">${t('Get a website estimate')}</a>` // from: the sample it was opened from
 const letter = (label, about) => html`<a class="see" href="mailto:${EMAIL}?subject=${encodeURIComponent(t(about))}">${t(label)}</a>`
 // where to go from a file: the thing itself first, then its code, its story and what belongs with it
-const first = f => html`<div class="ways">${f.demo && outside(f.demoName ?? 'Open demo', (!rtl() && f.demoEn) || f.demo)}${f.link && outside(...f.link)}</div>`
-const ways = f => html`<div class="ways more">${f.how && inside('How I built it', '#files/how-i-built-it/' + f.how)}${(f.see ?? []).map(([label, href]) => inside(label, href))}${f.ask && html`<span class="ask">${t(f.ask)}</span>`}${f.mail && letter(...f.mail)}${f.chat && chat(f.chat, f.title)}${copyButton()}</div>`
-const words = f => html`<h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p>${f.label && html`<p class="label">${t(f.label)}</p>`}<p>${t(f.text)}</p>${(f.demo || f.link) && first(f)}
+const first = f => html`<div class="ways">${f.demo && outside(f.demoName ?? 'Open demo', (!rtl() && f.demoEn) || f.demo)}${f.link && outside(...f.link)}${f.estimate === true && estimate()}</div>`
+const ways = f => html`<div class="ways more">${f.how && inside('How I built it', '#files/how-i-built-it/' + f.how)}${(f.see ?? []).map(([label, href]) => inside(label, href))}${typeof f.estimate === 'string' && estimate(f.estimate)}${f.ask && html`<span class="ask">${t(f.ask)}</span>`}${f.mail && letter(...f.mail)}${f.chat && chat(f.chat, f.title)}${copyButton()}</div>`
+const words = f => html`<h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p>${f.label && html`<p class="label">${t(f.label)}</p>`}<p>${t(f.text)}</p>${(f.demo || f.link || f.estimate === true) && first(f)}
   ${f.bands && html`<dl class="bands">${f.bands.map(([n, s]) => html`<div><dt>${t(n)}</dt><dd>${s.toFixed(1)}</dd></div>`)}</dl>`}
   ${(f.lists ?? []).map(([name, items]) => html`<h3>${t(name)}</h3><ul>${items.map(i => html`<li>${t(i)}</li>`)}</ul>`)}
   ${f.points.length > 0 && html`<ul>${[...f.points, f.role].filter(Boolean).map(p => html`<li>${t(p)}</li>`)}</ul>`}${ways(f)}`
