@@ -47,7 +47,7 @@ const words = f => html`<h2>${t(f.title)}</h2><p class="tag">${t(f.tag)}</p>${f.
   ${(f.lists ?? []).map(([name, items]) => html`<h3>${t(name)}</h3><ul>${items.map(i => html`<li>${t(i)}</li>`)}</ul>`)}
   ${f.points.length > 0 && html`<ul>${[...f.points, f.role].filter(Boolean).map(p => html`<li>${t(p)}</li>`)}</ul>`}${ways(f)}`
 const when = value => html`<time datetime="${value}">${new Intl.DateTimeFormat(rtl() ? 'ar-u-ca-gregory-nu-latn' : 'en-GB', { timeZone: 'UTC', month: 'long' }).format(new Date(value + '-01T00:00:00Z'))}</time>`
-const event = e => { const inside = html`${when(e.month)}<span><b>${t(e.title)}</b><small>${t(e.note)}</small></span>`; return html`<li>${e.href ? html`<a href="${e.href}">${inside}</a>` : html`<div>${inside}</div>`}</li>` }
+const event = e => { const inside = html`${when(e.month)}<span><b>${t(e.title)}</b><small>${t(e.note)}</small></span>`; return html`<li>${e.href ? html`<a href="${e.href.startsWith('/') ? inThisLanguage(e.href) : e.href}">${inside}</a>` : html`<div>${inside}</div>`}</li>` }
 const years = [...new Set(TIMELINE.map(e => e.month.slice(0, 4)))]
 const timelinePage = () => html`<h2>${t('Timeline')}</h2>${years.map(y => html`<section><h3>${y}</h3><ol>${TIMELINE.filter(e => e.month.startsWith(y)).map(e => event(e))}</ol></section>`)}`
 // several pictures: the front covers them until the file is open, then one is large and the rest are picked from below it
@@ -76,10 +76,11 @@ const line = (href, name, about, sort, size, out, id) => html`<li data-row="${id
 // A folder with sections: the first ones have covers large enough to see the work, the rest are rows
 const sectioned = d => d.sections.map(s => html`<li class="section" data-section="${s.id}"><h3><a href="#files/${d.id}/${s.id}">${t(s.name)}</a></h3><p>${t(s.about)}${s.also && html`<span>. ${t('Also:')} ${s.also.map((id, i) => html`${i > 0 && (rtl() ? '، ' : ', ')}<a href="#files/${d.id}/${id}">${t(d.files.find(f => f.id === id).title)}</a>`)}</span>`}</p></li>
   ${d.files.filter(f => f.section === s.id).map(f => s.covers ? html`<li data-row="${f.id}"><a class="line big" href="#files/${d.id}/${f.id}"><b>${t(f.title)}</b><span>${t(f.tag)}</span></a></li>` : line(`#files/${d.id}/${f.id}`, t(f.title), t(f.tag), '', '', false, f.id))}`)
+const BEHIND = [['Timeline', '#timeline'], ['Freelancing', '#about/freelancing']], PEEK = 38 // the papers behind the CV, the farthest first, and how much of each shows above the next
 const BLANK = html`target="_blank" rel="noopener noreferrer"`
 
 export function mountSpace(root, crumbs) {
-  let table, front, folders, intro, paper, cv, story, about, shut, save, shown
+  let table, front, folders, intro, paper, cv, behind, story, about, shut, save, shown
   let now = read(), before = {}, rest
   const moved = new Map() // what the visitor has dragged, and how far from its place
 
@@ -102,13 +103,14 @@ export function mountSpace(root, crumbs) {
       <section class="table"><h2 tabindex="-1"></h2><div class="cols" aria-hidden="true"><span>${t('Name')}</span><span>${t('About it')}</span><span>${t('Kind')}</span><span>${t('Size')}</span></div>
         <ul class="lines">${DATA.map(d => line('#files/' + d.id, t(d.name), t(NOTES[d.id]), t('Folder'), fileCount(d.files.length), false, d.id))}${line('#files/cv', t('CV'), t('One page'), 'PDF', '', false, 'cv')}</ul>
         ${DATA.map(d => html`<ul class="lines ${d.sections ? 'laid' : ''}">${d.sections ? sectioned(d) : d.files.map(f => line(f.repo ?? `#files/${d.id}/${f.id}`, t(f.title), t(f.tag), kind(f), '', f.repo, f.id))}</ul>`)}</section>
+      ${BEHIND.map(([name, href]) => html`<a class="behind" href="${href}" draggable="false"><span>${t(name)}</span></a>`)}
       <article class="item page story" tabindex="-1" aria-label="${t('Timeline')}"><div class="body" tabindex="-1">${timelinePage()}</div></article>
       <article class="item page cv" tabindex="-1" aria-label="${t('CV')}"><div class="body" tabindex="-1" aria-label="${t('CV')}" role="document">${cvPage(rtl() ? CV.ar : CV.en)}</div><a class="hit" href="#cv" aria-label="${t('Open my CV')}"></a></article>
       <div class="save"><a download>${t('Download PDF')}</a>${copyButton()}<button class="see other" lang="${rtl() ? 'en' : 'ar'}">${rtl() ? 'English' : 'العربية'}</button></div>
       <div class="shown"><p aria-live="polite"></p><button data-enlarge>${t('View larger')}</button></div>
       <aside class="about" tabindex="-1"></aside>
       <a class="shut" aria-label="${t('Close')}">&times;</a>`)
-    table = root.querySelector('.table'); intro = root.querySelector('.intro'); cv = root.querySelector('.cv'); story = root.querySelector('.story'); about = root.querySelector('.about'); shut = root.querySelector('.shut'); save = root.querySelector('.save'); shown = root.querySelector('.shown')
+    table = root.querySelector('.table'); intro = root.querySelector('.intro'); cv = root.querySelector('.cv'); behind = [...root.querySelectorAll('.behind')]; story = root.querySelector('.story'); about = root.querySelector('.about'); shut = root.querySelector('.shut'); save = root.querySelector('.save'); shown = root.querySelector('.shown')
     const tabs = root.querySelectorAll('.folder'), lists = root.querySelectorAll('.files')
     folders = DATA.map((data, i) => ({ data, tab: tabs[i], files: [...lists[i].children].map((li, k) => {
       return { data: data.files[k], li, item: li.querySelector('.item'), cap: li.querySelector('.cap'), hit: li.querySelector('.hit') }
@@ -151,17 +153,18 @@ export function mountSpace(root, crumbs) {
     intro.style.width = wide ? resting().cx - edge - 36 + 'px' : ''
   }
   // How things lie when nothing is open. The folders fill the free space as a neat block: every number of columns is tried,
-  // and the one with the largest folders wins (the widest block, if several can). On a computer the CV stands beside the block, elsewhere it is the last cell of it.
+  // and the one with the largest folders wins (if several can, the fullest block, then the widest). On a computer the CV stands beside the block, elsewhere it is the last cell of it.
   const SAVE = 62 // the room under the open CV for its buttons, so they never lie on its words
   function resting() {
     const { W, H, wide, row, edge } = frame(), top = intro.offsetTop + intro.offsetHeight + (wide ? 28 : row ? 12 : 24)
     const low = wide ? edge : row ? 14 : 20, gap = row ? 12 : wide ? 24 : 16
-    const ch = Math.min(H - 14 - low, W * 0.29 * A4.h / A4.w, 1000), cw = ch * A4.w / A4.h, cx = W - edge - 10 - cw
+    const ch = Math.min(H - 14 - low - (wide ? PEEK * BEHIND.length : 0), W * 0.29 * A4.h / A4.w, 1000), cw = ch * A4.w / A4.h, cx = W - edge - 10 - cw
     const cells = SHOWN + (wide ? 0 : 1), room = { w: (wide ? cx - 44 : W - edge) - edge, h: H - top - low }
     let best = { s: 0 }
     for (let cols = 1; cols <= cells; cols++) {
       const lines = Math.ceil(cells / cols), s = Math.min(wide ? Math.max(1.25, W / 1150) : 1.6, (room.w - gap * (cols - 1)) / cols / FOLDER.w, (room.h - gap * (lines - 1)) / lines / FOLDER.h)
-      if (s > best.s + 0.001 || (s > best.s - 0.001 && lines > 1)) best = { s, cols, lines }
+      const empty = cols * lines - cells
+      if (s > best.s + 0.001 || (s > best.s - 0.001 && lines > 1 && empty <= best.empty)) best = { s, cols, lines, empty }
     }
     const { s, cols, lines } = best, fw = FOLDER.w * s, fh = FOLDER.h * s
     const gx = cols > 1 ? Math.min(gap * 1.8, (room.w - fw * cols) / (cols - 1)) : 0, gy = lines > 1 ? Math.min(gap * 1.4, (room.h - fh * lines) / (lines - 1)) : 0
@@ -292,6 +295,13 @@ export function mountSpace(root, crumbs) {
     cv.classList.toggle('open', reading); cv.lastElementChild.hidden = reading
     cv.inert = !!folder || (!!list && !reading) || now.sheet === 'timeline'; cv.firstElementChild.inert = !reading
     save.classList.toggle('on', reading); save.inert = !reading
+
+    // more papers lie behind it on a computer, each a little higher so its name can be read
+    const idle = wide && !folder && !now.sheet && !list
+    behind.forEach((el, i) => {
+      const up = behind.length - i, w = home.ch * A4.w / A4.h; size(el, w, home.ch)
+      put(el, { w, x: idle ? home.cx - up * 5 : W + 80, y: home.cy - up * PEEK, turn: [-0.4, 0.7][i], seen: idle ? 1 : 0 }); el.inert = !idle
+    })
 
     // the timeline grows out of the headline's column
     const told = now.sheet === 'timeline', tw = story.offsetWidth, th = story.offsetHeight

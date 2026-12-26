@@ -418,4 +418,8 @@ export default {
   'The brief': 'الملخص',
   'New website brief': 'ملخص موقع جديد',
   'quote request': 'طلب عرض سعر',
+  'Website estimates': 'تقدير تكلفة المواقع',
+  'Pick what you need, see a price, and send me your brief': 'اختر ما تحتاجه، وشاهد السعر، وأرسل لي ملخصك',
+  'Website samples and interface designs': 'نماذج مواقع وتصاميم واجهات',
+  'Marketplace I built alone, personal project': 'منصة بيع وشراء بنيتها وحدي، مشروع شخصي',
 }
