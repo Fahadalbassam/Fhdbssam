@@ -2,7 +2,7 @@
 .doc.doc { padding: 40px 56px; color: #111318; font-size: 12px; line-height: 1.42 } .doc.doc:lang(ar) { padding-block: 30px; line-height: 1.52 }
 .doc.doc header { text-align: center }
 .doc.doc h2 { font-size: 27px; line-height: 1.25; font-weight: 600; letter-spacing: normal } .doc.doc h2:lang(ar) { line-height: 1.5 }
-.doc.doc header p { margin-top: 3px; color: #434852 } .doc.doc header span { color: #a3a7b0; margin-inline: 4px } .doc.doc header a { text-underline-offset: 3px; text-decoration-color: #a3a7b0 }
+.doc.doc header p { margin-top: 3px; color: #434852 } .doc.doc header span { color: #a3a7b0; margin-inline: 4px } .doc.doc header a { white-space: nowrap; text-underline-offset: 3px; text-decoration-color: #a3a7b0 }
 .doc.doc .summary { margin-top: 13px }
 .doc.doc h3 { margin-top: 12px; padding-bottom: 2px; border-bottom: 1px solid #111318; font-size: 13.4px; font-weight: 600 }
 .doc.doc h3:lang(ar) { margin-top: 10px }
