@@ -2,6 +2,7 @@
 // Only the files it uses are copied, so nothing from the 3D room goes public with it.
 import { cpSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { loadEnv } from 'vite'
+import { ROOM } from './addresses.js'
 const OUT = 'dist-portfolio'
 const LICENCES = { 'Readex Pro': '@fontsource-variable/readex-pro' }
 // a second visit should not ask for everything again: hashed files never change, pictures are kept for a day
@@ -17,5 +18,5 @@ export default ({ mode }) => {
       writeFileSync(`${OUT}/licenses.txt`, Object.entries(LICENCES).map(([name, from]) => `${name}\n\n${readFileSync(`node_modules/${from}/LICENSE`, 'utf8')}`).join('\n\n----------\n\n'))
     },
   }
-  return { publicDir: false, plugins: [site], define: { 'import.meta.env.VITE_ROOM': JSON.stringify(loadEnv(mode, '.', 'VITE_').VITE_ROOM ?? '') }, build: { outDir: OUT, rolldownOptions: { input: 'portfolio.html' } } }
+  return { publicDir: false, plugins: [site], define: { 'import.meta.env.VITE_ROOM': JSON.stringify(ROOM) }, build: { outDir: OUT, rolldownOptions: { input: 'portfolio.html' } } }
 }

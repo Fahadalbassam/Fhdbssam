@@ -2,7 +2,7 @@
 import { html, render } from './html.js'
 import { t, onLanguage } from './i18n.js'
 
-export const PORTFOLIO = import.meta.env.VITE_PORTFOLIO || '/portfolio.html' // where the portfolio lives; set it when the room has its own domain
+export const PORTFOLIO = import.meta.env.VITE_PORTFOLIO || '/portfolio.html' // where the portfolio lives: its own address once built, this server while working on it
 const panel = document.getElementById('loading')
 let state = 'waiting', part = 0
 function draw() {
