@@ -413,6 +413,7 @@ export default {
   'I received your website brief': 'وصلني ملخص موقعك',
   'Your copy': 'نسختك',
   'New brief from': 'ملخص جديد من',
+  'Open the request': 'افتح الطلب', 'This brief is not on your invoice page. Add it there yourself.': 'هذا الملخص غير موجود في صفحة الفواتير. أضفه هناك بنفسك.',
   'Reply to this email to answer them directly.': 'رد على هذه الرسالة ليصل ردك إلى العميل مباشرة.',
   'See my work': 'شاهد أعمالي',
   'The brief': 'الملخص',

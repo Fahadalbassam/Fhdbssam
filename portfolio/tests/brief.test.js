@@ -4,10 +4,11 @@ import assert from 'node:assert/strict'
 import worker, { emails, read } from '../server/worker.js'
 
 const good = { site: 'landing', language: 'ar', pages: ['contact'], add: ['calendar'], who: 'Sara', email: 'sara@example.com', name: 'Rose', note: 'Soon please', lang: 'en', from: 'first-line', token: 'x' }
-const env = { TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', ASSETS: { fetch: () => new Response('file') } }
+let kept
+const env = { INBOX: { add: async b => { kept.push(b); return 'abc123' } }, TURNSTILE_SECRET: 's', RESEND_API_KEY: 'k', ASSETS: { fetch: () => new Response('file') } }
 let calls, check, mail
 globalThis.fetch = async (url, o) => { calls.push([String(url), o]); return String(url).includes('siteverify') ? Response.json(check) : new Response('{}', { status: mail }) }
-beforeEach(() => { calls = []; mail = 200; check = { success: true, action: 'brief', hostname: 'fhdbssam.com' } })
+beforeEach(() => { kept = []; calls = []; mail = 200; check = { success: true, action: 'brief', hostname: 'fhdbssam.com' } })
 const post = (body, headers = {}, e = env) => worker.fetch(new Request('https://fhdbssam.com/api/brief', { method: 'POST', headers: { Origin: 'https://fhdbssam.com', 'Content-Type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body) }), e)
 
 test('a brief goes to me and a copy goes to the sender, in one call', async () => {
@@ -44,3 +45,13 @@ test('everything else is a file', async () => {
   assert.equal((await worker.fetch(new Request('https://fhdbssam.com/api/brief'), env)).status, 405)
 })
 test('a quote request has no price', () => { const [mine] = emails(read({ ...good, site: 'quote' })); assert.match(mine.subject, /quote request/); assert.doesNotMatch(mine.text, /Estimated price/) })
+test('a brief is kept for the invoice page, in both languages, with prices added up here', async () => {
+  assert.equal((await post({ ...good, total: 1 })).status, 200); const [b] = kept, [mine, theirs] = JSON.parse(calls[1][1].body)
+  assert.deepEqual([b.who, b.email, b.total, b.quote, b.rounds, b.title], ['Sara', 'sara@example.com', 925, false, 2, 'Landing page']); assert.equal(b.items.reduce((n, i) => n + i.price, 0), b.total)
+  for (const i of b.items) { assert.match(i.name[0], /[\u0600-\u06ff]/); assert.doesNotMatch(i.name[1] + i.note[1], /[\u0600-\u06ff]/); assert.ok(i.note[0] && i.note[1]) }
+  assert.match(mine.text + mine.html, /invoices\.fhdbssam\.com\/#request-abc123/); assert.doesNotMatch(theirs.text + theirs.html, /invoices\./)
+})
+test('if the invoice page cannot be reached, the emails still go and mine says so', async () => {
+  for (const INBOX of [undefined, { add: async () => { throw new Error('down') } }]) { calls = []; assert.equal((await post(good, {}, { ...env, INBOX })).status, 200); const [mine, theirs] = JSON.parse(calls[1][1].body); assert.match(mine.text, /not on your invoice page/); assert.doesNotMatch(theirs.text, /invoice page/) }
+})
+test('a refused brief is not kept', async () => { check = { success: false }; await post(good); await post({ ...good, who: '' }); assert.equal(kept.length, 0) })
