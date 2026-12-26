@@ -7,6 +7,6 @@
 .doc.doc h3 { margin-top: 12px; padding-bottom: 2px; border-bottom: 1px solid #111318; font-size: 13.4px; font-weight: 600 }
 .doc.doc h3:lang(ar) { margin-top: 10px }
 .doc.doc h4 { font-size: inherit; font-weight: 600 }
-.doc.doc .entry { margin-top: 6px } .doc.doc .note { color: #434852 }
+.doc.doc .entry { margin-top: 6px } .doc.doc .note, .doc.doc .by { color: #434852 } .doc.doc .by { margin-inline-start: 4px; font-weight: 400 }
 .doc.doc ul { margin-top: 3px; padding-inline-start: 18px; list-style: disc } .doc.doc li { margin-top: 2px } .doc.doc li::marker { color: #434852 }
 .doc.doc .short .entry { display: grid; grid-template-columns: 14em minmax(0, 1fr); gap: 10px; margin-top: 4px }
