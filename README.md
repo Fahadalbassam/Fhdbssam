@@ -85,7 +85,10 @@ Everything is in the `portfolio` folder:
 | `pictures.js` | Makes small, fast-loading versions of the pictures for both sites |
 | `opening.js` | What the room shows while it loads, or if a phone cannot open it |
 | `timeline.js` | The timeline: add a line at the top for anything new |
-| `cv-view.js`, `print-cv.js` | The CV page, and the PDF made from it |
+| `more-files.js` | The extra folders in the file page |
+| `stories/`, `write-ups.js` | "How I built it": the words, one file for each project |
+| `write-up-view.js`, `offices.js` | The page those stories are shown on, and the two offices in the Selah one |
+| `cv-view.js`, `print-cv.js` | The CV page, and its PDF |
 | `index.html`, `main.js`, `post.js` | The room |
 | `screens.js`, `folders.js` | The room's TV and PC |
 

@@ -18,7 +18,7 @@ const AHEAD = 12 // opened pictures are large, so only the next few are kept ope
 export function messengerBag(onPush) {
   const el = document.createElement('button'), canvas = document.createElement('canvas'), pen = canvas.getContext('2d')
   const front = document.createElement('div'), cover = document.createElement('canvas'), brush = cover.getContext('2d') // the front is drawn once more, above whatever comes out
-  el.type = 'button'; el.id = 'bag'; el.append(canvas); front.id = 'bag-front'; front.append(cover); document.body.append(el, front)
+  const words = document.createElement('span'); el.type = 'button'; el.id = 'bag'; el.append(canvas, words); front.id = 'bag-front'; front.append(cover); document.body.append(el, front)
   const size = canvas.clientWidth * devicePixelRatio > 640 ? 'large' : 'small', k = size === 'small' ? .5625 : 1 // no sharper than the screen can show
   canvas.width = cover.width = W * k; canvas.height = cover.height = H * k; pen.imageSmoothingQuality = 'high'
   // the bag stands there at full sharpness; while it moves nobody can tell, so the fall is always the light set
@@ -26,7 +26,7 @@ export function messengerBag(onPush) {
   const picture = (i, priority) => file(`/bag/${i ? 'small' : size}/f${String(i).padStart(3, '0')}.${type}?${SET}`, priority)
   const done = new AbortController(), { signal } = done
   let playing = [], frame = 0, pushed = false
-  const label = () => el.setAttribute('aria-label', t('Open the bag'))
+  const label = () => { words.textContent = t('Open the bag') }
   label()
   const move = (frames, options) => { const a = el.animate(frames, { fill: 'both', ...options }); playing.push(a); return a }
   function drawFront(img, outline) {

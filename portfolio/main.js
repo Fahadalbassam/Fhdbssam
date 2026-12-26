@@ -613,17 +613,20 @@ const under = add(discSpin, face, new THREE.MeshBasicMaterial({
 }), 0, -0.001, 0)
 under.rotation.x = Math.PI / 2
 let ps2Open = false, spinSpeed = 0
+let ps2Moves = null, rising = false // the disc is still on its way up
 function togglePS2(open = !ps2Open, thenPlay = true) {
   if (open === ps2Open) return
-  ps2Open = open; spinSpeed = 0
+  ps2Open = rising = open; spinSpeed = 0; ps2Moves?.kill()
   gsap.killTweensOf([lid.rotation, disc.position, disc.rotation, discSpin.rotation])
   const t = gsap.timeline({ defaults: { ease: 'power2.inOut' } }).timeScale(1 / still)
+  ps2Moves = t
   if (open) {
-    move('ps2')
+    last = ps2; move('ps2')
     t.to(lid.rotation, { x: -1.35, duration: 0.6 }, 0.35)
       .to(disc.position, { y: 0.2, z: 0.1, duration: 0.8, ease: 'back.out(1.3)' }, 0.85)
       .to(disc.rotation, { x: 1.2, duration: 0.8 }, 0.85)
       .to(discSpin.rotation, { z: -Math.PI * 2, duration: 1.3, ease: 'power2.out' }, 1)
+      .call(() => { rising = false; land() }, null, 1.65)
   } else {
     discSpin.rotation.z %= Math.PI * 2
     t.to(discSpin.rotation, { z: 0, duration: 0.5 }, 0)
@@ -654,9 +657,11 @@ Object.entries(PROJECTS).forEach(([key, p], i) => {
   p.case = g; p.home = g.position.clone()
 })
 let openProject = null
+const onPage = { suhail: 'hackathons/suhail', farq: 'hackathons/jadwal', jnbk: 'projects/jnbk-sa' } // where each one is in the portfolio
+const pageLink = (path, label) => html`<a class="next" href="${PORTFOLIO}#${path}" target="_blank" rel="noopener noreferrer">${t(label)} <i class="out" aria-hidden="true">&#8599;</i></a>`
 function pickGame(key) {
   if (ps2Open) togglePS2(false, false)
-  openProject = key
+  openProject = key; last = PROJECTS[key].case
   for (const p of Object.values(PROJECTS)) gsap.to(p.case.position, { y: p.home.y + (p === PROJECTS[key] ? 0.035 : 0), z: p.home.z + (p === PROJECTS[key] ? 0.07 : 0), duration: 0.45 * still, ease: 'power2.out', overwrite: true })
   playTV(key); move('project', showProject)
 }
@@ -668,20 +673,21 @@ function showProject() {
     <p class="place">${t(p.place)}</p><p class="track">${t(p.track)}</p>
     <p>${t(p.text)}</p>
     <dl>${factList(p.facts)}</dl>
-    <p class="role"><b>${t('My part:')}</b> ${t(p.role)}</p>`, () => move('tv'), html`<button class="next">${t('Next project')}</button>`)
-  $('card').querySelector('.next').onclick = () => pickGame(keys[(keys.indexOf(openProject) + 1) % keys.length])
+    <p class="role"><b>${t('My part:')}</b> ${t(p.role)}</p>`, () => move('tv'), html`<div class="foot">${pageLink(onPage[openProject], 'See it in my portfolio')}<button class="next">${t('Next project')}</button></div>`)
+  $('card').querySelector('button.next').onclick = () => keepFocus(() => pickGame(keys[(keys.indexOf(openProject) + 1) % keys.length]))
 }
 const factList = facts => facts.map(([a, b]) => html`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`)
 function showHomelab() {
   showCard(html`
     <button class="close" aria-label="${t('Close')}">&times;</button>
     <h2>${t('Homelab')}</h2><p>${t('My own servers at home. They do two jobs.')}</p>
-    <section><h3>${t('Investment tracker')}</h3><p>${t("A tool I'm building to follow my investments in one place: what I own, how it's split, and how it's doing against the market.")}</p></section>
-    <section><h3>${t('Local AI models')}</h3><p>${t('I run some models here on my own hardware, and train some of them on daily tasks.')}</p></section>`, () => move('room'))
+    <section><h3>Stockbot</h3><p>${t('My investment tracker. It follows market news and prices all day, tests trading ideas with simulated money, and compares them with the market.')}</p></section>
+    <section><h3>${t('Local AI models')}</h3><p>${t('I run some models here on my own hardware, and train some of them on daily tasks.')}</p></section>`, () => move('room'), html`<div class="foot">${pageLink('projects/stockbot', 'See Stockbot')}</div>`)
 }
 function showCard(content, close, foot = '') {
   render($('card'), html`<div class="body">${content}</div>${foot}`)
-  const x = $('card').querySelector('.close'); x.onclick = close; $('card').append(x) // stays put while the text scrolls
+  const x = $('card').querySelector('.close'); x.onclick = close; $('card').prepend(x) // stays put while the text scrolls, and the links come after it for the keyboard
+  $('card').setAttribute('aria-label', $('card').querySelector('h2').textContent)
   $('card').classList.add('on'); $('card').inert = false
 }
 function hideCard() { $('card').classList.remove('on'); $('card').inert = true }
@@ -771,7 +777,7 @@ MEDALS.forEach((m, i) => {
     const seen = s.size[1] * camera.aspect
     // with a photo open, the medal moves aside so the two sit next to each other
     s.look = m.look.clone().add(phone ? v(0, 0, 0) : m.card ? v(-0.2 * seen, 0, 0) : v(0, -0.022, 0))
-    openMedal = m; move('medal', showMedal); swing(g, 0.16)
+    openMedal = m; last = g; move('medal', showMedal); swing(g, 0.16)
   } }
 })
 let openMedal = null
@@ -792,7 +798,7 @@ const stepMedal = by => medals.children[(MEDALS.indexOf(openMedal) + by + MEDALS
 function medalSteps() {
   const nav = document.createElement('div'); nav.className = 'steps'; nav.dir = 'ltr'
   render(nav, html`<button aria-label="${t('Previous medal')}">&#8249;</button><span>${MEDALS.indexOf(openMedal) + 1} / ${MEDALS.length}</span><button aria-label="${t('Next medal')}">&#8250;</button>`)
-  const [back, on] = nav.querySelectorAll('button'); back.onclick = () => stepMedal(-1); on.onclick = () => stepMedal(1)
+  const [back, on] = nav.querySelectorAll('button'); back.onclick = () => keepFocus(() => stepMedal(-1)); on.onclick = () => keepFocus(() => stepMedal(1))
   return nav
 }
 function swing(g, amount, delay = 0) {
@@ -863,7 +869,7 @@ RECORDS.forEach((rec, i) => {
   rec.vinyl.rotation.x = Math.PI / 2
   const sleeve = mat('#e9e4da')
   add(g, new THREE.BoxGeometry(0.25, 0.25, 0.006), [sleeve, sleeve, sleeve, sleeve, new THREE.MeshStandardMaterial({ map: load(rec.cover), roughness: 0.55 }), sleeve], 0, 0.125, 0.008)
-  g.userData = { tip: rec.song, glow: true, act: () => pickRecord(picked === i ? null : i) }
+  g.userData = { tip: rec.song, glow: true, act: () => { last = g; pickRecord(picked === i ? null : i) } }; rec.stand = g
 })
 function setSpinning(on) { // follows the real player, so the needle only drops when there is music
   if (on === spinning) return
@@ -878,7 +884,7 @@ function pickRecord(i) {
   $('music').hidden = i === null // stays on screen wherever you go in the room
   if (i !== null && at !== 'record') move('record')
   else if (i === null && at === 'record') move('wardrobe')
-  else caption()
+  else { caption(); say() }
 }
 // Spotify's player stays inside its own sandboxed frame; no Spotify code runs in this page. The two only exchange
 // the messages of Spotify's iframe API, and messages from anywhere else are ignored.
@@ -1052,25 +1058,28 @@ function pose(key) {
   return { pos: s.look.clone().addScaledVector(dir, dist), look: s.look, fov: FOV }
 }
 // On a phone the panels stack over the picture, so the subject is fitted into the space they really leave free.
+// (On an upright tablet the music player is at the top, beside the language button, and takes nothing away.)
 const PHONE_FOV = 58 // wider than on a desktop: the room is not deep enough to step back any further
 function phonePose({ look, size }, dir) {
   const top = $('lang').getBoundingClientRect().bottom + 8, card = $('card')
-  const bottom = Math.min(...['dock', 'caption', 'music'].filter(id => !$(id).hidden).map(id => $(id).getBoundingClientRect().top), card.classList.contains('on') ? card.offsetTop : Infinity) - 8
+  const bottom = Math.min(...['dock', 'caption', 'music'].filter(id => !$(id).hidden).map(id => $(id).getBoundingClientRect().top).filter(y => y > innerHeight / 2), card.classList.contains('on') ? card.offsetTop : Infinity) - 8
   const t = Math.tan(THREE.MathUtils.degToRad(PHONE_FOV / 2)), free = Math.max(bottom - top, 80) / innerHeight
   const dist = Math.min(Math.max(size[1] / 2 / (t * free), size[0] / 2 / (t * camera.aspect)), 3.2) // any further and you would be inside the opposite wall or furniture
   const below = (0.5 - (top + bottom) / 2 / innerHeight) * 2 * t * dist // how far the free space sits above the middle of the screen
   const up = v(0, 1, 0).addScaledVector(dir, -dir.y).normalize() // you look down a little; lowering the camera instead would put it in the bed
   return { pos: look.clone().addScaledVector(dir, dist), look: look.clone().addScaledVector(up, -below), fov: PHONE_FOV }
 }
-function fly(key, duration, arrived) {
-  const p = pose(key)
+let travelling = false
+function fly(key, duration) {
+  const p = pose(key); travelling = true
   gsap.to(view.pos, { ...xyz(p.pos), duration, ease: 'power3.inOut', overwrite: true, onUpdate: viewMoved })
   gsap.to(view, { fov: p.fov, duration, ease: 'power3.inOut', overwrite: true, onUpdate: viewMoved })
-  gsap.to(view.look, { ...xyz(p.look), duration, ease: 'power3.inOut', overwrite: true, onUpdate: viewMoved, onComplete: () => { if (key === 'pc' && at === 'pc') openPC(true); arrived?.() } })
+  gsap.to(view.look, { ...xyz(p.look), duration, ease: 'power3.inOut', overwrite: true, onUpdate: viewMoved, onComplete: () => { if (key === 'pc' && at === 'pc') openPC(true); travelling = false; land() } })
 }
 const xyz = p => ({ x: p.x, y: p.y, z: p.z })
 function move(key, show) { // show() fills the card, if this place opens with one
-  const before = STOPS[at].parent ?? at, after = STOPS[key].parent ?? key
+  const from = at, before = STOPS[at].parent ?? at, after = STOPS[key].parent ?? key
+  if (key !== at) document.body.classList.add('moving') // hides the hint and the card, which are filled and measured now but belong to the end of the trip
   at = key
   if (key !== 'project') closeProject()
   if (key !== 'project') hideCard()
@@ -1083,10 +1092,64 @@ function move(key, show) { // show() fills the card, if this place opens with on
   }
   hover(null)
   caption(); if (key === 'homelab') showHomelab(); else show?.()
-  fly(key, TRAVEL * still * (before === after ? 0.7 : 1), key === 'medals' && before !== after ? () => medals.children.forEach((m, i) => swing(m, 0.04, i * 0.05)) : undefined)
+  trip = { left: trip && before === after ? trip.left : before, entered: before !== after || trip?.entered, focus: document.activeElement }
+  if (key === 'scarf') last = scarf
+  else if (before !== after && key === after) last = null // a new place starts from its beginning
+  fly(key, TRAVEL * still * (before === after ? 0.7 : 1))
+}
+// The camera has arrived and what the hint talks about is in view: show it, say it, and bring the keyboard along.
+// A resize on the way starts a new flight, so this is asked at the end of every flight and answers once per trip.
+let trip = null, last = null // the trip under way, and the thing last opened, to come back to
+function land() {
+  if (!trip || travelling || rising) return
+  const { left, entered, focus } = trip; trip = null
+  document.body.classList.remove('moving')
+  if (at === 'medals' && entered) medals.children.forEach((m, i) => swing(m, 0.04, i * 0.05))
+  say()
+  const now = document.activeElement
+  if (now !== document.body && (now !== focus || now.closest('#card, #caption, #things') && seen(now))) return // the visitor has moved on, or is already in the right place
+  const things = [...$('things').children], place = k => document.querySelector(`#dock [data-k=${k}]`)
+  const to = $('card').classList.contains('on') ? $('card').querySelector('.close') : !keys ? null
+    : at === 'pc' ? folders.first()
+    : at === 'room' ? place(left) ?? things[0]
+    : things.find(b => b.thing === last) ?? (last === ps2 && at === 'tv' ? null : things[0]) ?? $('actions').querySelector(':scope > button') ?? place('room')
+  to?.focus({ preventScroll: true })
+}
+const seen = el => !el.closest('[inert]') && el.getClientRects().length > 0 && getComputedStyle(el).visibility === 'visible'
+let keys = false // whether the visitor is using the keyboard; with a mouse or a finger there is nothing to bring along
+addEventListener('keydown', () => { keys = true }, true); addEventListener('pointerdown', () => { keys = false }, true)
+function keepFocus(change) { // the pressed button is drawn again by its own press, so its new copy takes the focus
+  const label = b => b.ariaLabel ?? b.textContent, old = document.activeElement, name = label(old)
+  change()
+  if (!old.isConnected || !seen(old)) [...document.querySelectorAll('#card button, #bottom button')].find(b => label(b) === name && seen(b))?.focus({ preventScroll: true })
+}
+function say() { // for screen readers, once it is true
+  const { name } = STOPS[STOPS[at].parent ?? at]
+  $('said').textContent = $('card').classList.contains('on') ? $('card').getAttribute('aria-label') : [t(name), ...$('caption').hidden ? [] : [...$('text').childNodes].map(n => n.textContent.trim())].filter(Boolean).join('. ')
 }
 
 // ---------- interface ----------
+// Everything here that can be pressed in the picture also has a named button. The row shows itself when the keyboard reaches it,
+// and the button outlines the thing it stands for.
+const spinDisc = () => { gsap.killTweensOf(discSpin.rotation); if (reduced) { discSpin.rotation.z -= 1; invalidate() } else spinSpeed = -9 }
+const THINGS = {
+  room: () => [[t('Al Qadsiah scarf'), scarf, () => move('scarf')]],
+  tv: () => Object.values(PROJECTS).map(p => [t(p.name), p.case]),
+  ps2: () => [[t('Spin the disc'), disc, spinDisc]],
+  medals: () => MEDALS.map((m, i) => [t(m.name), medals.children[i]]),
+  wardrobe: () => RECORDS.map((r, i) => [r.song, r.stand, , picked === i]),
+}
+THINGS.record = THINGS.wardrobe
+function buildThings() {
+  const list = THINGS[at]?.() ?? []
+  $('things').hidden = !list.length
+  $('things').replaceChildren(...list.map(([name, thing, act = thing.userData.act, on]) => {
+    const b = document.createElement('button'); b.textContent = name; b.dir = 'auto'; b.thing = thing
+    if (on !== undefined) b.setAttribute('aria-pressed', on)
+    b.onclick = () => keepFocus(act); b.onfocus = () => hover(thing); b.onblur = () => hover(null)
+    return b
+  }))
+}
 function buildDock() {
   $('dock').replaceChildren(...Object.entries(STOPS).filter(([, s]) => s.name && !s.hidden).map(([k, s]) => {
     const b = document.createElement('button')
@@ -1109,6 +1172,7 @@ function caption(content) {
     const a = document.createElement('a'); a.href = `https://open.spotify.com/track/${rec.id}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('Open in Spotify'); $('actions').append(a)
     action('Put it back', () => pickRecord(null))
   }
+  buildThings()
   if (place === 'tv') action(ps2Open ? 'Put it back and turn on the TV' : 'Open the PS2', () => togglePS2())
 }
 addEventListener('keydown', e => {
@@ -1158,18 +1222,17 @@ function paintDesktop() {
   const place = el => { const q = el.getBoundingClientRect(); return [q.left - origin.left, q.top - origin.top, q.width, q.height] }
   const fill = (el, style = getComputedStyle(el).backgroundColor, [x, y, a, b] = place(el)) => { c.fillStyle = style; c.beginPath(); c.roundRect(x, y, a, b, Math.min(parseFloat(getComputedStyle(el).borderRadius) || 0, b / 2)); c.fill() }
   c.setTransform(2, 0, 0, 2, 0, 0)
-  const run = (w + h) / 4, sky = c.createLinearGradient(w / 2 - run, h / 2 - run, w / 2 + run, h / 2 + run) // a CSS 135deg gradient
-  getComputedStyle(pc).getPropertyValue('--sky').split(',').forEach((color, i) => sky.addColorStop(i / 2, color.trim()))
-  c.fillStyle = sky; c.fillRect(0, 0, w, h)
+  c.fillStyle = getComputedStyle(pc).backgroundColor; c.fillRect(0, 0, w, h)
   const bar = pc.querySelector('.browser'), [, , , barH] = place(bar); fill(bar); c.fillStyle = getComputedStyle(bar).borderBottomColor; c.fillRect(0, barH - 1, w, 1)
   fill(pc.querySelector('.browser a'))
   for (const art of pc.querySelectorAll('.folder .art')) {
-    const [x, y] = place(art), part = name => art.querySelector(name), own = el => [x + el.offsetLeft, y + el.offsetTop, el.offsetWidth, el.offsetHeight]
-    fill(part('.tab')); fill(part('.back'))
+    const [x, y] = place(art), part = name => art.querySelector(name), own = el => [x + el.offsetLeft, y + el.offsetTop, el.offsetWidth, el.offsetHeight], folder = !!part('.front')
+    if (folder) { fill(part('.tab')); fill(part('.back')) }
     for (const el of art.querySelectorAll('.paper')) {
       const [px, py, pw, ph] = own(el); c.save(); c.translate(px + pw / 2, py + ph / 2); c.rotate(parseFloat(getComputedStyle(el).rotate) * Math.PI / 180 || 0)
       fill(el, undefined, [-pw / 2, -ph / 2, pw, ph]); c.strokeStyle = getComputedStyle(el).borderTopColor; c.lineWidth = 1; c.stroke(); c.restore()
     }
+    if (!folder) { art.querySelectorAll('.line').forEach(el => fill(el)); continue } // the CV
     const front = part('.front'), [, fy, , fh] = own(front), shine = c.createLinearGradient(0, fy, 0, fy + fh * 0.4)
     shine.addColorStop(0, '#ffffff30'); shine.addColorStop(1, '#ffffff00'); fill(front, undefined, own(front)); fill(front, shine, own(front))
   }
@@ -1322,17 +1385,18 @@ function tuneSharpness(gap) {
 function relabel() {
   document.title = t("Fahad's room")
   $('room').setAttribute('aria-label', t("3D model of Fahad's childhood room. Use the buttons below to move around it."))
-  $('card').setAttribute('aria-label', t('Details')); $('pc').setAttribute('aria-label', t('PC screen')); $('dock').setAttribute('aria-label', t('Places in the room')); $('music').setAttribute('aria-label', t('Music'))
+  $('pc').setAttribute('aria-label', t('PC screen')); $('dock').setAttribute('aria-label', t('Places in the room')); $('things').setAttribute('aria-label', t('Things to open here')); $('music').setAttribute('aria-label', t('Music'))
   $('tilt').textContent = t('Tilt to look')
   $('stop').textContent = t('Stop'); $('stop').setAttribute('aria-label', t('Stop the music'))
   pcBack.setAttribute('aria-label', t('Close folder')); render($('pc').querySelector('a span'), html`${t('Open portfolio')} <i class="out">&#8599;</i>`)
   buildDock(); caption()
 }
-relabel(); paintDesktop(); languageButton($('lang'))
+const repaintDesktop = () => { paintDesktop(); document.fonts.ready.then(paintDesktop) } // again when its letters have arrived
+relabel(); repaintDesktop(); languageButton($('lang'))
 onLanguage(() => {
   relabel()
   if (openProject) showProject(); else if (at === 'medal') showMedal(); else if (at === 'homelab') showHomelab()
-  paintDesktop(); paintRack()
+  repaintDesktop(); paintRack()
   SCREENS.farq = screens.farq(t, rtl()); drawTV()
   fly(at, 0.3 * still) // the panels changed size
 })

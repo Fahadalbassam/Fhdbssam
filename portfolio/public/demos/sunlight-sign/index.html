@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>لافتة ضوء الشمس | نموذج تصوّري</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="ضوء الشمس يكتب مفتوح على الجدار وقت الدوام.">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<main class="sun">
+  <canvas aria-hidden="true"></canvas>
+  <header class="top"><div><span class="brand" data-ar="اسم العيادة" data-en="Clinic name">اسم العيادة</span><span class="concept" data-ar="نموذج تصوّري مستقل" data-en="Independent concept">نموذج تصوّري مستقل</span></div><nav><a class="about" href="/?lang=ar#files/designs/sunlight-sign" data-ar="العودة إلى النموذج" data-en="Back to sample">العودة إلى النموذج</a><button type="button" data-language lang="en">English</button></nav></header>
+  <div class="words">
+    <h1></h1>
+    <p></p>
+    <button type="button" class="book" data-ar="احجز موعدك" data-en="Book a visit">احجز موعدك</button>
+    <p class="note" role="status"></p>
+  </div>
+  <div class="day">
+    <label for="hour"><span data-ar="حرّك الشمس" data-en="Move the sun">حرّك الشمس</span><button type="button" class="now" data-ar="ارجع للحين" data-en="Back to now" hidden>ارجع للحين</button></label>
+    <div class="track"><i class="hours"></i><input id="hour" type="range" min="4" max="28" step="any"></div>
+    <div class="marks" aria-hidden="true"><span data-opens></span><span data-closes></span></div>
+  </div>
+</main>
+<script type="module" src="page.js"></script>
+</body>
+</html>

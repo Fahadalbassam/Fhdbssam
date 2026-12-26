@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>احجز موعد | أول السطر للمحاسبة</title>
+<meta name="description" content="اختر الخدمة واليوم والوقت، أو تواصل على الواتساب. موقع تجريبي لمكتب غير حقيقي.">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="en" href="en/contact.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d4a36'/%3E%3Cpath d='M6 9h20' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M6 18h20M6 25h20' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/markazi-text-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><link rel="stylesheet" href="no-script.css"></noscript>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-base="">
+<a class="skip" href="#start">انتقل إلى المحتوى</a>
+<div class="concept"><div class="wide"><span>نموذج تصوّري مستقل</span><a href="/?lang=ar#files/designs/first-line">العودة إلى النموذج</a></div></div>
+<header class="top">
+  <div class="wide bar">
+    <a class="brand" href="index.html"><svg viewBox="0 0 30 26" width="30" height="26" aria-hidden="true"><path d="M0 4h30" stroke-width="6"/><path d="M0 14.5h30M0 23h30" stroke-width="1.6"/></svg><span><b>أول السطر</b><small>مكتب محاسبة</small></span></a>
+    <nav aria-label="القائمة"><a href="bookkeeping.html">مسك الدفاتر</a><a href="returns.html">الإقرارات</a><a href="e-invoicing.html">الفوترة الإلكترونية</a><a href="about.html">عن المكتب</a><a href="questions.html">الأسئلة</a></nav>
+    <a class="lang" href="en/contact.html" lang="en" hreflang="en">English</a>
+    <a class="button only-wide" href="#booking">احجز موعد</a>
+    <details class="menu"><summary>القائمة</summary><div><a href="bookkeeping.html">مسك الدفاتر</a><a href="returns.html">الإقرارات</a><a href="e-invoicing.html">الفوترة الإلكترونية</a><a href="about.html">عن المكتب</a><a href="questions.html">الأسئلة</a></div></details>
+  </div>
+</header>
+
+<main id="start">
+<section id="booking" class="booking"><div class="wide split">
+  <div><h1>احجز موعد</h1><div data-before><p>مكالمة تعارف. اختر الخدمة واليوم والوقت.</p><button class="button line" type="button" data-wa>واتساب</button></div></div>
+  <div>
+  <noscript><p>الحجز يحتاج تشغيل JavaScript في متصفحك.</p></noscript>
+  <form data-booking novalidate>
+    <fieldset><legend>الخدمة</legend><div class="picks"><label class="pick"><input type="radio" id="service-books" name="service" value="books" checked><span>مسك الدفاتر</span></label><label class="pick"><input type="radio" id="service-returns" name="service" value="returns"><span>إقرارات الضريبة والزكاة</span></label><label class="pick"><input type="radio" id="service-einvoicing" name="service" value="einvoicing"><span>الفوترة الإلكترونية</span></label></div></fieldset>
+    <fieldset><legend>اليوم</legend><div class="picks even" data-days></div></fieldset>
+    <fieldset><legend>الوقت</legend><div class="picks even"><label class="pick"><input type="radio" id="time-1000" name="time" value="10:00" checked><span><bdi class="num">10:00 ص</bdi></span></label><label class="pick"><input type="radio" id="time-1130" name="time" value="11:30"><span><bdi class="num">11:30 ص</bdi></span></label><label class="pick"><input type="radio" id="time-1330" name="time" value="13:30"><span><bdi class="num">1:30 م</bdi></span></label><label class="pick"><input type="radio" id="time-1600" name="time" value="16:00"><span><bdi class="num">4:00 م</bdi></span></label></div></fieldset>
+    <div class="fields">
+      <div><label for="name">الاسم</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error" data-text="اكتب اسمك."></p></div>
+      <div><label for="phone">رقم الجوال</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" required aria-describedby="phone-error"><p class="error" id="phone-error" data-text="اكتب رقم جوال يبدأ بـ 05 وفيه 10 أرقام."></p></div>
+    </div>
+    <button class="button light" type="submit">أكّد الموعد</button>
+  </form>
+  <div class="done" data-done tabindex="-1" hidden><div class="slot-line"><div class="slip"><h3>موعدك</h3><p class="when" data-when></p><dl><dt>الوقت</dt><dd data-what="time"></dd><dt>الخدمة</dt><dd data-what="service"></dd><dt>الاسم</dt><dd data-what="name"></dd></dl><p class="slip-note">أول السطر</p></div></div><p>هذا نموذج تجريبي، فما انحجز شي ولا انحفظت بياناتك. في الموقع الحقيقي يوصل الموعد للمكتب.</p><button class="button line" type="button" data-again>غيّر الموعد</button></div>
+  </div>
+</div></section>
+<section><div class="wide split"><div><h2>بيانات المكتب</h2><p>هنا بيانات المكتب الحقيقية والخريطة، بعد ما تتوفر.</p></div><div><p class="licence"><span>الهاتف</span><i>يُكتب هنا</i></p><p class="licence"><span>البريد</span><i>يُكتب هنا</i></p><p class="licence"><span>العنوان</span><i>يُكتب هنا</i></p><p class="licence"><span>الدوام</span><i>يُكتب هنا</i></p></div></div></section>
+</main>
+
+<footer><div class="wide"><a class="brand" href="index.html"><svg viewBox="0 0 30 26" width="30" height="26" aria-hidden="true"><path d="M0 4h30" stroke-width="6"/><path d="M0 14.5h30M0 23h30" stroke-width="1.6"/></svg><span><b>أول السطر</b><small>مكتب محاسبة</small></span></a><p>موقع تجريبي لمكتب محاسبة غير حقيقي. الأرقام والمواعيد للتوضيح، والنماذج ما ترسل ولا تحفظ شي. <a href="/?lang=ar#files/designs/first-line">عن هذا النموذج</a></p><a href="#start">ارجع لأول السطر</a></div></footer>
+
+<aside class="dock" aria-label="احجز موعد"><a class="button" href="#booking">احجز موعد</a><button class="button line" type="button" data-wa>واتساب</button></aside>
+<dialog data-dialog aria-labelledby="wa-title"><h2 id="wa-title">الواتساب</h2><p>في الموقع الحقيقي يفتح هذا الزر محادثة مع المكتب، وفيها هذي الرسالة جاهزة:</p><blockquote>السلام عليكم، أبغى أستفسر عن خدماتكم.</blockquote><form method="dialog"><button class="button">تمام</button></form></dialog>
+<script src="site.js" defer></script>
+</body>
+</html>

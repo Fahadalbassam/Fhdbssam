@@ -64,24 +64,16 @@
   779
  ],
  "/art/files/mockhub-card.jpg": [
-  1360,
-  850
+  1600,
+  791
  ],
  "/art/files/mockhub-city.jpg": [
-  1430,
-  958
- ],
- "/art/files/mockhub-home-ar.jpg": [
-  1360,
-  672
+  1423,
+  954
  ],
  "/art/files/mockhub-home.jpg": [
-  1360,
-  850
- ],
- "/art/files/mockhub-jobs.jpg": [
-  1360,
-  850
+  1600,
+  791
  ],
  "/art/files/option-app.jpg": [
   2040,
@@ -111,13 +103,93 @@
   1200,
   857
  ],
+ "/art/files/portfolio-cover-bag.jpg": [
+  1600,
+  1000
+ ],
  "/art/files/regi-compare.jpg": [
   2040,
   1009
  ],
+ "/art/files/regi-setup.jpg": [
+  2040,
+  1008
+ ],
  "/art/files/regi-timetable.jpg": [
   2040,
   1009
+ ],
+ "/art/files/room-3d.jpg": [
+  1600,
+  1000
+ ],
+ "/art/files/room-tv-corner.jpg": [
+  1600,
+  1000
+ ],
+ "/art/files/sample-first-line-booking.jpg": [
+  824,
+  1688
+ ],
+ "/art/files/sample-first-line-home-en.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-first-line-home.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-first-line-phone.jpg": [
+  824,
+  1688
+ ],
+ "/art/files/sample-first-line-service.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-sunlight-closed.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-sunlight-open.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-sunlight-phone.jpg": [
+  824,
+  1688
+ ],
+ "/art/files/sample-tape-long.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/sample-tape-phone.jpg": [
+  824,
+  1688
+ ],
+ "/art/files/sample-tape-short.jpg": [
+  1800,
+  1200
+ ],
+ "/art/files/scene-card.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/scene-city.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/scene-office.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/scene-stand.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/scene-towers.jpg": [
+  1600,
+  791
  ],
  "/art/files/scrum.jpg": [
   1200,
@@ -135,17 +207,177 @@
   1280,
   633
  ],
- "/art/files/selah-review.jpg": [
-  1200,
-  593
+ "/art/files/stockbot-backtest.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/stockbot-dashboard.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/stockbot-go-live.jpg": [
+  1600,
+  791
+ ],
+ "/art/files/stockbot-how-it-fits.jpg": [
+  1600,
+  791
  ],
  "/art/files/suhail.jpg": [
   1200,
   1413
  ],
- "/art/jnbk.png": [
-  424,
-  327
+ "/art/how/mockhub-new-desk-en.jpg": [
+  1800,
+  1125
+ ],
+ "/art/how/mockhub-new-desk.jpg": [
+  1800,
+  1125
+ ],
+ "/art/how/mockhub-new-jobs-desk-en.jpg": [
+  1800,
+  1125
+ ],
+ "/art/how/mockhub-new-jobs-desk.jpg": [
+  1800,
+  1125
+ ],
+ "/art/how/mockhub-new-phone-en.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-new-phone-jobs-en.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-new-phone-jobs.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-new-phone-market-en.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-new-phone-market.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-new-phone.jpg": [
+  824,
+  1688
+ ],
+ "/art/how/mockhub-old-desk.jpg": [
+  1350,
+  844
+ ],
+ "/art/how/mockhub-old-phone.jpg": [
+  412,
+  844
+ ],
+ "/art/how/selah-action-owner-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-action-review-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-assistant-answer-ar-light.jpg": [
+  1440,
+  835
+ ],
+ "/art/how/selah-assistant-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-client-home-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-consultant-home-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-consultant-home-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-files-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-notifications-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-org-structure-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-owner-home-ar-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-project-ar-dark.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/selah-sign-in-ar-light.jpg": [
+  1800,
+  1040
+ ],
+ "/art/how/stockbot-backtest.jpg": [
+  1950,
+  660
+ ],
+ "/art/how/stockbot-closed-trade.jpg": [
+  2872,
+  593
+ ],
+ "/art/how/stockbot-council.jpg": [
+  2872,
+  984
+ ],
+ "/art/how/stockbot-dashboard.jpg": [
+  2880,
+  1232
+ ],
+ "/art/how/stockbot-go-live.jpg": [
+  2880,
+  1824
+ ],
+ "/art/how/stockbot-how-it-fits.jpg": [
+  2800,
+  1052
+ ],
+ "/art/how/suhail-awaiting-verification.jpg": [
+  1920,
+  1080
+ ],
+ "/art/how/suhail-canopus-assistant.jpg": [
+  1440,
+  900
+ ],
+ "/art/how/suhail-four-parallel-workers.jpg": [
+  1440,
+  900
+ ],
+ "/art/how/suhail-hero-case-workspace.jpg": [
+  1920,
+  1080
+ ],
+ "/art/how/suhail-investigation-running.jpg": [
+  1440,
+  900
+ ],
+ "/art/how/suhail-operations-dashboard.jpg": [
+  1440,
+  900
+ ],
+ "/art/how/suhail-work-order-decision-view.jpg": [
+  1440,
+  900
  ],
  "/pictures/careerfinder.svg": [
   600,
@@ -158,5 +390,9 @@
  "/pictures/selah.svg": [
   600,
   402
+ ],
+ "/pictures/stockbot.svg": [
+  600,
+  420
  ]
 }

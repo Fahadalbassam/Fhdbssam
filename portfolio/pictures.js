@@ -4,6 +4,8 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import sharp from 'sharp'
 import { FOLDERS, PROJECTS } from './content.js'
+import { MORE } from './more-files.js'
+import { WRITE_UPS, picturesOf } from './write-ups.js'
 import { TOOLKIT } from './toolkit.js'
 import { small, large, logo, forRoom } from './picture-paths.js'
 
@@ -24,8 +26,8 @@ const jobs = [], make = (src, to, options, change) => {
   if (!existsSync(out) || statSync(out).mtimeMs < Math.max(statSync(from).mtimeMs, made)) jobs.push(async () => { await change(sharp(from, options)).toFile(out + '.part'); renameSync(out + '.part', out) }) // a stopped run never leaves half a picture behind
 }
 
-const files = FOLDERS.flatMap(([, , files]) => files), shapes = {}
-const pictures = new Set(files.flatMap(f => [f.img && `/art/files/${f.img}.jpg`, f.pic, f.logo, ...(f.shots ?? []).map(([src]) => src)]).filter(Boolean))
+const files = [...FOLDERS, ...MORE].flatMap(([, , files]) => files), shapes = {}
+const pictures = new Set([...WRITE_UPS.flatMap(picturesOf), ...files.flatMap(f => [f.img && `/art/files/${f.img}.jpg`, f.pic, f.logo, ...(f.shots ?? []).map(([src]) => src)])].filter(Boolean))
 for (const src of [...pictures].sort()) {
   const vector = src.endsWith('.svg'), { width, height } = !mine && isPrivate(src) ? {} : await sharp('public' + src).metadata()
   shapes[src] = width ? [width, height] : known[src]

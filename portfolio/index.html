@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="/room.css">
 </head>
 <body>
-<canvas id="room" ></canvas>
+<canvas id="room" role="img"></canvas>
 <p id="loading" role="status"></p>
+<a id="home"></a>
 <div id="opts">
   <div id="music" role="region" hidden><div id="player"></div><button id="stop"></button></div>
   <button class="glass" id="tilt" hidden></button>
@@ -19,9 +20,11 @@
 <section id="card" class="glass" inert></section>
 <section id="pc"></section>
 <div id="bottom">
-  <div id="caption" class="glass" hidden><div id="text" aria-live="polite"></div><div id="actions"></div></div>
+  <div id="caption" class="glass" hidden><div id="text"></div><div id="actions"></div></div>
+  <div id="things" role="group" hidden></div>
   <nav id="dock" class="glass"></nav>
 </div>
+<p id="said" class="unseen" role="status"></p>
 <div id="tip" class="glass"></div>
 <script type="module" src="/start.js"></script>
 </body>

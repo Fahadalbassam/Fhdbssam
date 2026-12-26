@@ -1,6 +1,7 @@
 /* The bag everything falls out of. The button is the size of the standing bag; its picture is larger, to leave room for the fall. */
-#bag, #bag-front { position: fixed; z-index: 3; bottom: 84px; left: 50%; --w: min(300px, 58vw, 48vh); width: var(--w); aspect-ratio: 100 / 82; margin-left: calc(var(--w) / -2) }
+#bag, #bag-front { position: fixed; z-index: 3; bottom: 116px; left: 50%; --w: min(300px, 58vw, 48vh); width: var(--w); aspect-ratio: 100 / 82; margin-left: calc(var(--w) / -2) }
 #bag { cursor: pointer } #bag-front { z-index: 35; pointer-events: none } /* above everything that comes out */
 :is(#bag, #bag-front) canvas { position: absolute; width: 168%; left: -35.2%; bottom: -34.8%; transform-origin: 50% 74%; pointer-events: none }
-#bag.pushed { cursor: default } #bag:focus-visible { outline-offset: 10px }
-@media (max-width: 899px), (max-height: 495px) { #bag, #bag-front { bottom: 60px } }
+#bag > span { position: absolute; left: 50%; top: calc(118% + 10px); translate: -50% 0; padding: 0 20px; min-height: 44px; display: grid; place-items: center; border-radius: 22px; background: var(--ink); color: #fff; font-weight: 500; white-space: nowrap; transition: opacity .15s } #bag:hover > span { background: #2f333d }
+#bag.pushed { cursor: default } #bag.pushed > span { opacity: 0 } #bag:focus-visible { outline-offset: 10px }
+@media (max-width: 899px), (max-height: 495px) { #bag, #bag-front { bottom: 104px } }

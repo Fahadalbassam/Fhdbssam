@@ -82,24 +82,22 @@ export function jnbk({ logo }) {
   }
 }
 
-// the homelab screen: what a personal investment tracker shows. Swap the figures here for real ones.
+// the homelab screen: Stockbot, with figures from its own dashboard on 24 December 2026 and from its write-up
 export function tracker(c, w, h, t, rtl) {
-  const side = rtl ? 'right' : 'left', far = rtl ? 'left' : 'right', X = (x, width = 0) => rtl ? w - x - width : x
+  const side = rtl ? 'right' : 'left', far = rtl ? 'left' : 'right', dir = rtl ? 'rtl' : 'ltr', X = (x, width = 0) => rtl ? w - x - width : x
   c.fillStyle = '#0f1720'; c.fillRect(0, 0, w, h)
-  text(c, t('Investment tracker'), X(36), 66, 40, '#f2f6f4', { weight: 700, align: side, dir: rtl ? 'rtl' : 'ltr' })
-  ;[['Total value', `7,000 ${t('SAR')}`], ['Return', '+8.4%'], ['Income', `150 ${t('SAR')}`]].forEach(([a, b], i) => {
+  text(c, 'Stockbot', X(36), 66, 40, '#f2f6f4', { weight: 700, align: side })
+  ;[['Jobs run', '757'], ['Failed', '0'], ['News read', '2,328']].forEach(([a, b], i) => {
     const x = 36 + i * 322; panel(c, X(x, 308), 104, 308, 112, 16, '#18232f')
-    text(c, t(a), X(x + 20), 144, 25, '#a9b8c4', { align: side }); text(c, b, X(x + 20), 194, 39, i === 1 ? '#5fd6a0' : '#f2f6f4', { weight: 700, align: side, dir: rtl ? 'rtl' : 'ltr' })
+    text(c, t(a), X(x + 20), 144, 25, '#a9b8c4', { align: side, dir }); text(c, b, X(x + 20), 194, 39, i === 1 ? '#5fd6a0' : '#f2f6f4', { weight: 700, align: side })
   })
-  panel(c, X(36, 556), 236, 556, 330, 16, '#18232f')
-  const line = (ys, color, width) => { c.beginPath(); ys.forEach((y, i) => c.lineTo(66 + (rtl ? w - 628 : 0) + i * 45, 520 - y * 2)); c.strokeStyle = color; c.lineWidth = width; c.lineJoin = 'round'; c.stroke() }
-  line([10, 16, 13, 24, 30, 27, 38, 42, 40, 52, 58, 62], '#7d8d9a', 4); line([10, 20, 18, 34, 42, 38, 55, 64, 60, 78, 90, 98], '#5fd6a0', 7)
-  ;[['Portfolio', '#5fd6a0'], ['Market', '#9fb0bd']].forEach(([a, color], i) => { panel(c, X(62 + i * 180, 18), 262, 18, 18, 9, color); text(c, t(a), X(90 + i * 180), 280, 25, '#d5dee4', { align: side }) })
+  panel(c, X(36, 556), 236, 556, 330, 16, '#18232f'); text(c, t('One test, per year'), X(62), 280, 25, '#a9b8c4', { align: side, dir })
+  ;[['First result', 19.5, '#ff8f7a'], ['After the fix', 10.3, '#5fd6a0'], ['Market', 13.2, '#9fb0bd']].forEach(([a, n, color], i) => {
+    const y = 330 + i * 78, long = 500 * n / 19.5; text(c, t(a), X(62), y, 27, '#d5dee4', { align: side, dir }); text(c, n + '%', X(566), y, 27, '#f2f6f4', { align: far, weight: 600 })
+    panel(c, X(62, 504), y + 14, 504, 16, 8, '#243240'); panel(c, X(62, long), y + 14, long, 16, 8, color)
+  })
   panel(c, X(608, 380), 236, 380, 330, 16, '#18232f')
-  ;[['Saudi shares', 40, '#5fd6a0'], ['Global funds', 25, '#6fa8ff'], ['Sukuk', 20, '#c79bf2'], ['Cash', 10, '#9fb0bd'], ['Gold', 5, '#ffce5c']].forEach(([a, n, color], i) => {
-    const y = 278 + i * 60; text(c, t(a), X(630), y, 25, '#d5dee4', { align: side }); text(c, n + '%', X(966), y, 25, '#d5dee4', { align: far, weight: 600 })
-    panel(c, X(630, 336), y + 11, 336, 12, 6, '#243240'); panel(c, X(630, 336 * n / 40), y + 11, 336 * n / 40, 12, 6, color)
-  })
+  ;['Prices and news', 'Testing ideas', 'Simulated trades', 'Reports to me'].forEach((a, i) => { const y = 300 + i * 70; panel(c, X(634, 16), y - 16, 16, 16, 8, '#5fd6a0'); text(c, t(a), X(668), y, 28, '#d5dee4', { align: side, dir }) })
 }
 
 // the second homelab screen: which local models are up, and how the training run is going

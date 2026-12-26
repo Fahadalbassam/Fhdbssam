@@ -1,0 +1,67 @@
+import { pic } from './shared.js'
+const s = name => pic('stockbot-' + name)
+export default {
+  id: 'stockbot', links: [],
+  en: {
+    title: 'Stockbot', tag: 'A market research system in my homelab',
+    lead: 'It collects market news and prices all day, tests trading ideas on them, and tells me honestly when an idea does not work. It runs on a server in my home, with simulated money only.',
+    facts: [['Role', 'Personal project, designed and built by me'], ['Started', 'December 2026'], ['Runs on', 'My own server at home'], ['Money', 'Simulated only']],
+    picture: [s('dashboard'), 'The dashboard: jobs, services and the health of the server'],
+    sections: [
+      { title: 'How it fits together', text: 'More than 40 jobs run on a schedule. They collect data, score it, decide and report to me on Telegram. A private dashboard shows what ran and what failed.', pics: [[s('how-it-fits'), 'From collecting data to acting on it']] },
+      { title: 'How it is doing', text: 'By 24 December 2026 my seven lists of stocks had made a little simulated money, but less than SPY. The two parts that pick trades themselves had lost some. So it stays on simulated money until an idea passes every check.', nums: [['2,500+', 'variations tested and logged'], ['6', 'checks to pass before any']], pics: [[s('backtest'), 'A long test on past prices. The grey part had been seen before, so it is not clean proof'], [s('go-live'), 'The six checks the council must pass']] },
+      { title: 'The hard parts', points: ['Seeing the future by mistake. One test looked great at 19.5% a year, until I found it was using facts not yet known at the time. Fixed, it made 10.3%, less than SPY’s 13.2%.', 'Luck. Try enough ideas and one will look good, so every attempt is logged and counts against the result.', 'Made-up facts. Everything the council reads carries a number, and an answer that names a source or a company that does not exist is caught.', 'A small server. Heavy jobs wait their turn, so it never runs out of room.'] },
+      { title: 'What it tracks', points: ['Shares and funds listed in the US, and the Saudi market.', 'Prices minute by minute for the 500 most traded, and daily prices for the rest.', 'About 267,000 news items so far, with company filings, earnings and what people say on social media.'] },
+      { title: 'Where the data comes from', table: { head: ['', 'Source'], rows: [
+        ['Prices', 'Yahoo Finance, Alpaca, and the Nasdaq Trader lists of what is listed'],
+        ['News', 'Finnhub, Alpaca, Business Wire, and Argaam for the Saudi market'],
+        ['Company filings', 'SEC EDGAR'],
+        ['Social', 'Reddit counts from ApeWisdom, Bluesky, X and Hacker News'],
+        ['Simulated orders', 'Interactive Brokers and Alpaca paper accounts'],
+        ['Reports to me', 'Telegram'],
+      ] } },
+      { title: 'The strategies I am working on', text: 'Each one runs on paper and is compared with SPY, a fund that follows the 500 largest US companies.', points: ['Seven lists of stocks: an overall scorecard, profitability, buybacks, low volatility, steady momentum, fund trends, and profitability with few bets against it.', 'Holding more or less of the market depending on how rough it is.', 'The council’s own trades, held for days.', 'Day trading on good news.', 'Dropped after testing: the weather, politics, company insiders’ purchases and private jet flights. None gave an edge.'] },
+      { title: 'The council', text: 'One analyst argues for a stock and another against it. A portfolio manager proposes a trade, and a risk officer can refuse it. The limits are in the code, so no model can get around them.', large: true, pics: [[s('council'), 'One trade approved, and one refused'], [s('closed-trade'), 'A losing trade, and the lesson passed to the next council']] },
+      { title: 'The models it uses', text: 'Each job gets the smallest model that can do it well.', cards: [
+        ['On my server', 'A small local model in Ollama scores headlines, and nomic-embed-text lets me search everything stored by meaning.'],
+        ['Claude Haiku', 'Answers me on Telegram and checks the news.'],
+        ['Claude Sonnet', 'Researches companies, and argues for and against each one.'],
+        ['Claude Opus', 'Makes the final call in the council.'],
+        ['LightGBM', 'Ranks stocks from numbers alone. In simulation only for now.'],
+      ] },
+      { title: 'What I learned', text: 'A good test is one that can tell you no.', note: 'All the money here is simulated. This is a software project, not investment advice.' },
+      { title: 'Built with', text: 'Python, SQLite, Ollama, Claude, LightGBM, Linux and Docker.' },
+    ],
+  },
+  ar: {
+    title: 'Stockbot', tag: 'نظام لأبحاث السوق على خادمي المنزلي',
+    lead: 'يجمع أخبار السوق وأسعاره طوال اليوم، ويختبر أفكار التداول عليها، ويخبرني بصراحة عندما لا تنجح الفكرة. يعمل على خادم في بيتي، وبأموال افتراضية فقط.',
+    facts: [['الدور', 'مشروع شخصي، صممته وبنيته بنفسي'], ['البداية', 'ديسمبر 2026'], ['يعمل على', 'خادمي الخاص في البيت'], ['الأموال', 'افتراضية فقط']],
+    picture: [s('dashboard'), 'لوحة المتابعة: المهام والخدمات وحالة الخادم'],
+    sections: [
+      { title: 'كيف يعمل', text: 'أكثر من 40 مهمة تعمل وفق جدول. تجمع البيانات وتقيّمها وتقرر، ثم ترسل لي على Telegram. وتعرض لوحة خاصة ما عمل وما تعطّل.', pics: [[s('how-it-fits'), 'من جمع البيانات إلى التصرف بناءً عليها']] },
+      { title: 'كيف أداؤه', text: 'حتى 24 ديسمبر 2026 ربحت قوائمي السبع للأسهم قليلًا من المال الافتراضي، لكن أقل من SPY. وخسر الجزآن اللذان يختاران الصفقات بنفسيهما بعضه. لذلك يبقى المال افتراضيًا حتى تجتاز فكرة كل الشروط.', nums: [['+2,500', 'تجربة مختلفة اختُبرت وسُجلت'], ['6', 'شروط قبل أي مال حقيقي']], pics: [[s('backtest'), 'اختبار طويل على أسعار سابقة. الجزء الرمادي سبق أن رأيته، فليس دليلًا نقيًا'], [s('go-live'), 'الشروط الستة التي على المجلس اجتيازها']] },
+      { title: 'الأجزاء الصعبة', points: ['رؤية المستقبل بالخطأ. بدا أحد الاختبارات رائعًا بعائد 19.5% سنويًا، حتى اكتشفت أنه يستخدم معلومات لم تكن معروفة وقتها. بعد الإصلاح صار 10.3%، أقل من SPY الذي حقق 13.2%.', 'الحظ. جرّب أفكارًا كافية وستبدو إحداها جيدة، لذلك تُسجل كل محاولة وتُحسب ضد النتيجة.', 'المعلومات المختلقة. لكل ما يقرؤه المجلس رقم، وأي إجابة تذكر مصدرًا أو شركة غير موجودة تُكشف.', 'خادم صغير. تنتظر المهام الثقيلة دورها حتى لا يمتلئ.'] },
+      { title: 'ما الذي يتابعه', points: ['الأسهم والصناديق المدرجة في أمريكا، والسوق السعودي.', 'أسعار كل دقيقة لأكثر 500 سهم تداولًا، وأسعار يومية للبقية.', 'نحو 267,000 خبر حتى الآن، مع إفصاحات الشركات وأرباحها وما يقوله الناس في مواقع التواصل.'] },
+      { title: 'من أين تأتي البيانات', table: { head: ['', 'المصدر'], rows: [
+        ['الأسعار', 'Yahoo Finance وAlpaca، وقوائم Nasdaq Trader للأسهم المدرجة'],
+        ['الأخبار', 'Finnhub وAlpaca وBusiness Wire، وأرقام للسوق السعودي'],
+        ['إفصاحات الشركات', 'SEC EDGAR'],
+        ['مواقع التواصل', 'إحصاءات Reddit من ApeWisdom، وBluesky وX وHacker News'],
+        ['الأوامر الافتراضية', 'حسابات تجريبية في Interactive Brokers وAlpaca'],
+        ['التقارير لي', 'Telegram'],
+      ] } },
+      { title: 'الاستراتيجيات التي أعمل عليها', text: 'تعمل كل واحدة بأموال افتراضية وتُقارن مع SPY، وهو صندوق يتبع أكبر 500 شركة أمريكية.', points: ['سبع قوائم أسهم: تقييم عام، والربحية، وإعادة شراء الأسهم، والتذبذب المنخفض، والزخم المستقر، واتجاه الصناديق، والربحية مع قلة المراهنين ضدها.', 'زيادة الاستثمار في السوق أو تقليله بحسب اضطرابه.', 'صفقات المجلس نفسه، وتستمر أيامًا.', 'التداول اليومي على الأخبار الجيدة.', 'ما تركته بعد الاختبار: الطقس، والسياسة، ومشتريات كبار الموظفين في الشركات، ورحلات الطائرات الخاصة. لم يعطِ أي منها أفضلية.'] },
+      { title: 'المجلس', text: 'محلل يدافع عن السهم وآخر يعارضه. يقترح مدير المحفظة صفقة، ويستطيع مسؤول المخاطر رفضها. الحدود مكتوبة في الكود، فلا يستطيع أي نموذج تجاوزها.', large: true, pics: [[s('council'), 'صفقة قُبلت وأخرى رُفضت'], [s('closed-trade'), 'صفقة خاسرة، والدرس الذي انتقل إلى المجلس التالي']] },
+      { title: 'النماذج التي يستخدمها', text: 'لكل مهمة أصغر نموذج يؤديها جيدًا.', cards: [
+        ['على خادمي', 'نموذج محلي صغير في Ollama يقيّم العناوين، وnomic-embed-text يتيح لي البحث بالمعنى في كل ما حُفظ.'],
+        ['Claude Haiku', 'يرد عليّ في Telegram ويراجع الأخبار.'],
+        ['Claude Sonnet', 'يبحث في الشركات، ويجادل مع كل شركة وضدها.'],
+        ['Claude Opus', 'يتخذ القرار الأخير في المجلس.'],
+        ['LightGBM', 'يرتّب الأسهم من الأرقام وحدها. في المحاكاة فقط حاليًا.'],
+      ] },
+      { title: 'ما تعلمته', text: 'الاختبار الجيد هو الذي يستطيع أن يقول لك لا.', note: 'كل الأموال هنا افتراضية. هذا مشروع برمجي وليس نصيحة استثمارية.' },
+      { title: 'التقنيات', text: 'Python وSQLite وOllama وClaude وLightGBM وLinux وDocker.' },
+    ],
+  },
+}

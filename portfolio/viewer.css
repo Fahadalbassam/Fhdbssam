@@ -1,0 +1,5 @@
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: #fff; color: var(--ink) } .viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+.viewer .tools-row { display: flex; align-items: center; gap: 8px; padding: 8px 20px } .viewer .count { margin-inline: auto 8px; color: var(--soft); font-size: 14px }
+.viewer button { min-height: 44px; padding: 0 16px; border-radius: 22px; background: #f0f1f4; font-weight: 500 } .viewer button:hover { background: #e2e4e9 } .viewer button:disabled { opacity: .4; cursor: default } .viewer button[hidden] { display: none }
+.viewer .sheet { overflow: auto; overscroll-behavior: contain; display: grid; background: #f0f1f4 } .viewer .sheet img { display: block; margin: auto; height: auto; width: max(min(100%, (100dvh - 130px) * var(--shape)), min(1000px, 230vw)) } .viewer .tall img { width: min(100%, 440px) }
+.viewer .name { padding: 12px 20px 16px; max-width: 90ch; margin-inline: auto; text-align: center; text-wrap: balance }

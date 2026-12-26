@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "node pictures.js && vite --port 5188 --strictPort",
     "build": "node pictures.js && vite build",
+    "test": "node --test tests/*.test.js",
     "pictures": "node pictures.js",
     "build:portfolio": "node pictures.js && node print-cv.js && vite build --config vite.portfolio.js",
     "build:room": "node pictures.js && vite build --config vite.room.js",
